@@ -104,6 +104,14 @@ The MVP was evaluated using 20 fictional patient symptom descriptions covering e
 - Prompt modifications occasionally changed unrelated outputs.
 - Performance was measured on the same test set used to improve the rules and prompts, so future evaluation should use a separate validation set.
 
+### Test case origin
+
+The evaluation dataset consists of fictional patient scenarios created by the team.
+
+Several cases were directly inspired by the user interviews conducted during M1, including ankle injuries, uncertainty about specialist referrals, and situations where the system should admit uncertainty.
+
+No real patient records or personal health data were used.
+
 
 ## 7. Limitations, risks, privacy and ethics
 
@@ -163,6 +171,9 @@ Current infrastructure estimate:
 ### Scalability
 
 At present, the system has only been tested with single users. Concurrent-user capacity has not yet been measured and should be evaluated during future development. Cold-start delays currently approach the 20-second timeout limit on laptop hardware, indicating that performance testing and capacity planning are required before deployment.
+
+Server capacity has not yet been measured and will be evaluated during M4.
+
 
 
 ## 9. AI tools the team used

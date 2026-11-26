@@ -8,7 +8,7 @@ Hospitals and clinics face a persistent challenge: patients often book the wrong
 ### 2. Users and Customers
 **Primary users:** Patients seeking medical appointments, especially those unsure which specialist or service they need.  
 **Customers:** Hospitals, clinics, and medical practices that want to reduce mis‑triaged appointments and administrative load.  
-**Segment & size:** Luxembourg has ~630,000 residents (STATEC, 2026). Around 90% use digital appointment systems yearly. Hospitals and clinics represent ~50 major providers nationwide.
+**Segment & size:** Luxembourg has ~630,000 residents (STATEC, 2026). Hospitals and clinics represent a concentrated healthcare customer segment nationwide.
 
 ### 3. Interview Notes
 
@@ -127,7 +127,6 @@ Repository created, README skeleton in place, `.env.example` committed, `.env` g
 
 ### Notes on M1 to address in the final package
 - Interview 1 lasted 15 min; the spec asks for about 20–30 min. Consider one additional, longer interview.
-- "Around 90% use digital appointment systems yearly" needs a source and date.
 
 
 ## 2026-11-16 — M3: Minimum viable product
