@@ -129,6 +129,7 @@ Repository created, README skeleton in place, `.env.example` committed, `.env` g
 - Interview 1 lasted 15 min; the spec asks for about 20–30 min. Consider one additional, longer interview.
 - "Around 90% use digital appointment systems yearly" needs a source and date.
 
+
 ## 2026-11-16 — M3: Minimum viable product
 
 ### 1. It runs
