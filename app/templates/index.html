@@ -13,12 +13,45 @@
 
   <main>
     <h1>Which appointment do I need?</h1>
-    <p class="muted">Describe your symptoms. We suggest the right type of appointment. This is not a medical diagnosis.</p>
+    <p class="muted">Answer the questions below. We suggest the right type of appointment. This is not a medical diagnosis.</p>
+    <p class="muted small">This is a single form, not a chat: each time you press the button, everything on this page is assessed together. To add details, change your answers and send again.</p>
 
     <form method="post" id="triage-form">
-      <label for="symptoms">Describe your symptoms</label>
-      <textarea id="symptoms" name="symptoms" rows="6"
-        placeholder="Example: I twisted my ankle yesterday, it is swollen and I can barely walk.">{{ symptoms }}</textarea>
+      <label for="symptoms">1. What is the problem?</label>
+      <textarea id="symptoms" name="symptoms" rows="4"
+        placeholder="Example: I twisted my ankle playing football, it is swollen and I can barely walk.">{{ symptoms }}</textarea>
+
+      <div class="examples" aria-label="Example descriptions">
+        <span class="muted small">Examples:</span>
+        <button type="button" class="chip" data-text="I twisted my ankle playing football, it is swollen and painful." data-where="right ankle" data-since="1-2 days" data-severity="moderate">Twisted ankle</button>
+        <button type="button" class="chip" data-text="Sore throat and a mild fever." data-where="throat" data-since="3-7 days" data-severity="mild">Sore throat</button>
+        <button type="button" class="chip" data-text="Itchy red rash, no fever." data-where="left arm" data-since="1-2 days" data-severity="mild">Skin rash</button>
+      </div>
+
+      <p class="muted small hint">Questions 2 to 4 are optional, but they help us give a better answer.</p>
+      <div class="row">
+        <div class="field">
+          <label for="where">2. Where in the body?</label>
+          <input id="where" name="where" type="text" maxlength="60" value="{{ form.where }}" placeholder="e.g. right ankle, lower back">
+        </div>
+        <div class="field">
+          <label for="since">3. Since when?</label>
+          <select id="since" name="since">
+            {% for key, text in since_options.items() %}
+              <option value="{{ key }}" {% if form.since == key %}selected{% endif %}>{{ text or "Choose..." }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="field">
+          <label for="severity">4. How bad is it?</label>
+          <select id="severity" name="severity">
+            {% for key, text in severity_options.items() %}
+              <option value="{{ key }}" {% if form.severity == key %}selected{% endif %}>{{ text or "Choose..." }}</option>
+            {% endfor %}
+          </select>
+        </div>
+      </div>
+
       <button type="submit" id="submit-btn">Get recommendation</button>
       <p id="progress" class="progress" role="status" aria-live="polite" hidden>
         <span class="spinner" aria-hidden="true"></span>
@@ -36,6 +69,9 @@
         <p><strong>When:</strong> {{ urgency.get(result.urgency, '-') }}
            · <strong>Confidence:</strong> {{ result.confidence }}</p>
         <p><strong>Why:</strong> {{ result.reason }}</p>
+        {% if result.appointment_type == "NEEDS_MORE_INFO" %}
+          <p class="muted small">Tip: fill in "where", "since when" and "how bad" above, then send again.</p>
+        {% endif %}
       </section>
     {% endif %}
   </main>
@@ -44,6 +80,18 @@
     // Slow answers (about 5 s, up to 20 s): show progress and block double submits.
     // After 20 s the backend itself answers with the safe default ("contact your GP").
     const form = document.getElementById("triage-form");
+
+    // Example buttons fill the whole form with a sample description.
+    document.querySelectorAll(".chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        form.symptoms.value = chip.dataset.text;
+        form.where.value = chip.dataset.where;
+        form.since.value = chip.dataset.since;
+        form.severity.value = chip.dataset.severity;
+        form.symptoms.focus();
+      });
+    });
+
     form.addEventListener("submit", (event) => {
       if (form.symptoms.value.trim().length < 10) return;  // the server shows the warning
       const button = document.getElementById("submit-btn");
