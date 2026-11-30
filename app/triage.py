@@ -43,7 +43,12 @@ TIMEOUT_S = 20  # median answer is ~7 s (M2); after 20 s we give the safe defaul
 
 APPOINTMENT_TYPES = {"EMERGENCY", "OUT_OF_HOURS_GP", "GP", "SPECIALIST",
                      "SELF_CARE", "NEEDS_MORE_INFO",
-                     "DENTIST"}  # M4: teeth and gums (M3 feedback: toothache went to the GP)
+                     "DENTIST",  # M4: teeth and gums (M3 feedback: toothache went to the GP)
+                     "OUT_OF_SCOPE"}  # M4: not a health problem (M3 feedback: the weather got "self-care")
+
+# Fixed text for off-topic messages: the model decides, but never writes this answer itself.
+OUT_OF_SCOPE_REASON = ("This tool only helps you choose the right type of medical appointment. "
+                       "Please describe a health problem. In an emergency, call 112.")
 URGENCIES = {"emergency", "same-day", "routine"}
 CONFIDENCES = {"high", "medium", "low"}
 
@@ -107,6 +112,9 @@ def parse_answer(raw: str) -> dict:
         urgency = "emergency" if appointment == "EMERGENCY" else "same-day"
     if confidence not in CONFIDENCES:
         confidence = "low"
+    if appointment == "OUT_OF_SCOPE":
+        return {"appointment_type": appointment, "urgency": "routine", "confidence": confidence,
+                "reason": OUT_OF_SCOPE_REASON, "source": "model"}
     return {"appointment_type": appointment, "urgency": urgency,
             "confidence": confidence, "reason": reason or "No explanation given.",
             "source": "model"}

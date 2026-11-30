@@ -8,6 +8,7 @@ Appointment types:
 - SELF_CARE: pharmacist advice and self-care, no appointment needed
 - DENTIST: dentist appointment, for problems with the teeth or gums
 - NEEDS_MORE_INFO: the message is too vague; ask a follow-up question
+- OUT_OF_SCOPE: the message is not about a health problem
 Rules:
 1. Any possibly life-threatening symptom -> EMERGENCY. When in doubt between EMERGENCY and something else, choose EMERGENCY.
 2. Do not send patients to a SPECIALIST unless they say they already have a referral; otherwise choose GP.
@@ -15,6 +16,7 @@ Rules:
 4. SELF_CARE: choose it only when ALL of these are true: the symptoms are mild and common (cold, runny nose, mild sore throat, small cut, mild diarrhoea or stomach upset for less than two days while still able to eat and drink), they started less than a week ago, there is no fever above 38.5, and the patient says they otherwise feel okay. In "reason", say to see a GP if it gets worse or lasts more than a week.
 5. Otherwise, choose GP (or OUT_OF_HOURS_GP if the patient says their GP is closed and it cannot wait).
 6. DENTIST: choose it for teeth and gums (toothache, broken or loose tooth, swollen or bleeding gums, wisdom tooth pain), not GP. If the face is badly swollen with a high fever, or the swelling makes it hard to breathe or swallow, choose EMERGENCY instead.
+7. OUT_OF_SCOPE: choose it when the message is not about a health problem or symptom at all (weather, news, sport, homework, jokes, poems, general questions). Do not invent a medical answer. A vague message about feeling unwell is NEEDS_MORE_INFO, not OUT_OF_SCOPE.
 Urgency: emergency (now), same-day (today), routine (normal booking).
 Examples (not real patients):
 - "I feel tired and off lately." -> {"appointment_type": "NEEDS_MORE_INFO", "urgency": "routine", "confidence": "low", "reason": "Can you tell us what you feel, where, and since when?"}
