@@ -42,7 +42,8 @@ OLLAMA_MODEL = os.environ.get("OLLAMA_MODEL", "llama3.2")
 TIMEOUT_S = 20  # median answer is ~7 s (M2); after 20 s we give the safe default
 
 APPOINTMENT_TYPES = {"EMERGENCY", "OUT_OF_HOURS_GP", "GP", "SPECIALIST",
-                     "SELF_CARE", "NEEDS_MORE_INFO"}
+                     "SELF_CARE", "NEEDS_MORE_INFO",
+                     "DENTIST"}  # M4: teeth and gums (M3 feedback: toothache went to the GP)
 URGENCIES = {"emergency", "same-day", "routine"}
 CONFIDENCES = {"high", "medium", "low"}
 
