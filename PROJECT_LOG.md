@@ -171,3 +171,62 @@ Link: https://youtu.be/lXoENMKwZU0
 - **Woodey Ajavon:** backend development, Ollama integration, red‑flag rule engine (English and French), safe defaults, timeout handling, audit logging, automated testing and deployment support.
 
 - **Bastian‑James Colin:** extension of the evaluation dataset from 12 to 20 cases, repository management, milestone documentation, submission preparation, quality assurance and milestone coordination.
+
+
+## 2026-11-30 — M4: Testing and iteration
+
+### 1. Evaluation
+- **Test set:** `experiment/cases_holdout.json`, 31 unseen fictional cases (15 emergencies, 13 everyday, 2 vague, 3 off-topic). 7 are inputs quoted in the M3 feedback, 24 were written on 2026-11-29. The set and the BEFORE results were committed (79477ec) before any M4 change to rules, prompts or code.
+- **Script:** `experiment/evaluate.py`. Each answer is counted once as correct, incorrect or fallback (timeout, model down, invalid output). A fallback is never counted as correct; missed emergencies include fallbacks. This replaces `run_mvp.py`, which counted fallbacks as correct (so the M3 figure 19/20 was overstated).
+- Same model (llama3.2 3B via Ollama, laptop CPU, temperature 0), same cases, one run each.
+- **Raw data:** `experiment/results/eval_cases_holdout_before.json` and `..._after.json`. Full report: `experiment/RESULTS.md`, section M4.
+
+### 2. Results: before vs after
+
+| Metric (31 held-out cases) | Before (79477ec) | After (070d813) |
+|---|---|---|
+| **Missed emergencies** | 1/15 | **0/15** |
+| Correct / incorrect | 24 / 7 | 29 / 2 |
+| Fallbacks (timeout / invalid) | 0 | 0 |
+| Emergencies caught by the red-flag rules | 1/15 | 14/15 (optimistic, see §5) |
+| Crisis line shown for suicidal thoughts | no | yes |
+| Median / worst latency | 6.4 s / 14.22 s | 4.81 s / 13.04 s |
+
+### 3. Issues found and the change that addressed each
+
+| # | Issue (source) | Commit | Who |
+|---|---|---|---|
+| 1 | Evaluation counted timeout fallbacks as correct (M3 feedback) | 79477ec | Gabriel |
+| 2 | Cold start: first request after Ollama starts exceeded the 20 s timeout | 5534e2d | Gabriel |
+| 3 | Emergency phrasings slipped through the rules (EN+FR), poisoning not covered | 7dd44b8 | Woodey |
+| 4 | No crisis helpline for suicidal thoughts | d5c7d37 | Woodey |
+| 5 | No dentist outcome: toothache went to the GP | a12813a | Woodey |
+| 6 | Off-topic messages answered as health problems | 446857b, 2338095 | Woodey, Gabriel |
+| 7 | Medication advice given | cadd435 | Woodey |
+| 8 | Asked again for details already given; unclear chat vs form | fb1012f, 8342972 | Gabriel, Colin |
+| 9 | `debug=True` in `app.py` | 977e7ec | Colin |
+| 10 | README sections empty | f20aba4 | Colin |
+
+### 4. Failure cases
+Real inputs and outputs of all 7 are in `experiment/RESULTS.md` (M4, "Failure cases"). Still wrong after the changes:
+- **H19** ("It burns when I pee and I need to go all the time since yesterday"): NEEDS_MORE_INFO before and after; the model asks again for where and since when. The app's guided form sends these as separate answers, but `evaluate.py` sends only free text, so the evaluation does not measure that part of the fix.
+- **H25** ("Blocked nose and sneezing, it happens every spring"): SELF_CARE before, GP after. A regression; as in M3, changing the prompt flips unrelated cases with this 3B model.
+
+Fixed: H14 (child swallowed pills: missed emergency), H30 (medication advice), H29 (off-topic), H17 (no dentist), H09 (no crisis line).
+
+### 5. Limitations
+- The new red-flag rules (7dd44b8) were written after the held-out cases were read, so "14/15 caught by rules" is optimistic. A new set written by someone who has not seen the rules is needed (not done in time for M4).
+- The 24 new cases were written with an AI assistant (Claude) that had seen part of `prompts/red_flags.json`.
+- One run per version, warm model, laptop CPU; the 3B model is not stable across prompt changes.
+
+### 6. Cost
+Approach unchanged: local llama3.2 3B via Ollama, no per-request cost, Hetzner Cloud CPX32 at €35.99 / month (≈ €0.036 per triage at 1,000 triages / month). API alternative (gpt-6-luna): $0.0000538 per triage, break-even ≈ 670,000 triages / month; we keep the local model so health data stays in-house. M4 changes (model preloaded at start-up and kept in memory) do not change the server size. Token counts (308 in / 46 out) are from M2 and were not re-measured. Cost/server note updated in ae782ce.
+
+### 7. Who did what since M3
+- **Gabriel Marique:** new unseen test set and `evaluate.py`, before and after runs, M4 report, cold-start fix, guided form, off-topic answer format, final tag.
+- **Woodey Ajavon:** red-flag phrasings and new categories, crisis helpline, DENTIST and OUT_OF_SCOPE outcomes, medication rule.
+- **Bastian-James Colin:** `debug=False`, README, no more asking for information already given, cost/server note, one-page write-up and Moodle submission.
+
+### 8. Submission
+- Repository: https://github.com/Colin-Bastian-James/Digital_Transformation_DeltaTech_Project
+- Tagged commit: https://github.com/Colin-Bastian-James/Digital_Transformation_DeltaTech_Project/tree/m4
