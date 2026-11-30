@@ -170,10 +170,13 @@ Current infrastructure estimate:
 
 ### Scalability
 
-At present, the system has only been tested with single users. Concurrent-user capacity has not yet been measured and should be evaluated during future development. Cold-start delays currently approach the 20-second timeout limit on laptop hardware, indicating that performance testing and capacity planning are required before deployment.
+The current infrastructure estimate is based on a Hetzner CPX32 server (4 vCPU, 8 GB RAM, €35.99/month).
 
-Server capacity has not yet been measured and will be evaluated during M4.
+The MVP has been successfully tested with individual users but has not yet been benchmarked under concurrent load. Therefore, the number of simultaneous users that can be supported is currently unknown.
 
+Capacity testing and performance benchmarking are planned as part of future development. These tests will measure response times, concurrent-user limits, and resource utilisation in order to validate whether the selected infrastructure is suitable for production deployment.
+
+The cold-start issue identified during M3 has been mitigated by loading the model before accepting requests. However, scalability under real-world traffic remains untested.
 
 
 ## 9. AI tools the team used
