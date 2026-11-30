@@ -100,5 +100,12 @@ class RedFlagTests(unittest.TestCase):
                     self.assertFalse(flagged, "false alarm")
 
 
+    def test_crisis_line_for_suicidal_thoughts(self):
+        """M3 feedback: suicidal thoughts must show a crisis helpline next to 112."""
+        flag = check_red_flags("I want to kill myself")
+        self.assertIn("112", flag["reason"])
+        self.assertIn("45 45 45", flag["reason"])  # SOS Detresse, Luxembourg
+
+
 if __name__ == "__main__":
     unittest.main()

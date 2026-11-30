@@ -78,7 +78,7 @@
     },
     {
       "id": "suicide_self_harm",
-      "reason": "If you are thinking about ending your life or have hurt yourself, please call 112 now. You are not alone.",
+      "reason": "If you are thinking about ending your life or have hurt yourself, please call 112 now. You can also talk to someone at SOS Détresse on 45 45 45 (free, anonymous listening line in Luxembourg). You are not alone.",
       "patterns": [
         "suicid\\w*|kill myself|end my life|self[- ]harm\\w*|hurt(ing)? myself on purpose|harm myself|overdos\\w+",
         "me suicider|mettre fin a (mes jours|ma vie)|me tuer|me faire du mal"
