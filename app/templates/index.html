@@ -66,8 +66,10 @@
     {% if result %}
       <section class="result {{ result.appointment_type }}">
         <h2>{{ labels[result.appointment_type] }}</h2>
-        <p><strong>When:</strong> {{ urgency.get(result.urgency, '-') }}
-           · <strong>Confidence:</strong> {{ result.confidence }}</p>
+        {% if result.appointment_type != "OUT_OF_SCOPE" %}
+          <p><strong>When:</strong> {{ urgency.get(result.urgency, '-') }}
+             · <strong>Confidence:</strong> {{ result.confidence }}</p>
+        {% endif %}
         <p><strong>Why:</strong> {{ result.reason }}</p>
         {% if result.appointment_type == "NEEDS_MORE_INFO" %}
           <p class="muted small">Tip: fill in "where", "since when" and "how bad" above, then send again.</p>
