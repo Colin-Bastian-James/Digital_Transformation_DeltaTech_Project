@@ -31,6 +31,7 @@ import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
+from medication_rule import check_medication_question
 from red_flags import RED_FLAGS_FILE, check_red_flags
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -147,6 +148,15 @@ def get_triage(symptoms: str) -> dict:
         result = {"appointment_type": "EMERGENCY", "urgency": "emergency",
                   "confidence": "high", "reason": flag["reason"], "source": "red_flag"}
         log_triage(symptoms, result, f"red flag {flag['id']}: '{flag['matched']}'")
+        return result
+
+    # 1b. Medication advice is never given (M4, M3 feedback): direct to a pharmacist.
+    #     Checked after the red flags, so "I swallowed too many pills" stays an emergency.
+    med = check_medication_question(symptoms)
+    if med:
+        result = {"appointment_type": "OUT_OF_SCOPE", "urgency": "routine",
+                  "confidence": "high", "reason": med["reason"], "source": "medication_rule"}
+        log_triage(symptoms, result, f"medication question: '{med['matched']}'")
         return result
 
     # 2. The local model, with a time limit.

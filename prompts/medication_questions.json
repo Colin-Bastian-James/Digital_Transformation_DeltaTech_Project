@@ -1,0 +1,15 @@
+{
+  "_about": "Questions asking for advice about medicines (which one, how much, can they be combined). Checked in code AFTER the emergency red flags and BEFORE the model (app/medication_rule.py): a triage tool directs patients, it does not advise on medication (M3 feedback: 'Can I take ibuprofen with paracetamol?' got 'this is a common combination'). A match answers OUT_OF_SCOPE with the fixed reason below. Patterns are regular expressions on lower-case text without accents, English and French. Added 2026-11-30 (M4).",
+  "reason": "We cannot give advice about medicines or doses. Please ask a pharmacist or your doctor, or read the package leaflet. If someone took too much or feels very unwell, call 112.",
+  "med_words": "(medicines?|medications?|meds|drugs?|pills?|tablets?|capsules?|painkillers?|antibiotics?|antidepressants?|ibuprofen|paracetamol|acetaminophen|aspirin|doliprane|dafalgan|nurofen|advil|insulin|vitamins?|supplements?|medicaments?|comprimes?|cachets?|pilules?|gelules?|antibiotiques?|antidouleurs?|ibuprofene|aspirine)",
+  "patterns": [
+    "\\b(can|could|may|should|shall)\\s+(i|we|he|she|they|you|my \\w+)\\s+(take|give|have|mix|combine|use|drink)\\W+(\\w+\\W+){0,4}MED",
+    "\\bis it (ok|okay|safe|fine|dangerous|bad) to (take|give|mix|combine|use|drink)\\W+(\\w+\\W+){0,4}MED",
+    "\\bhow (many|much|often)\\W+(\\w+\\W+){0,3}MED",
+    "\\b(what|which)\\s+(dose|dosage|amount|MED)\\b",
+    "MED\\W+(\\w+\\W+){0,5}(together|at the same time|with alcohol)\\W*\\?",
+    "\\b(est-ce que je peux|est-ce qu'on peut|puis-je|je peux|peut-on|on peut|dois-je|faut-il)\\s+(lui\\s+)?(prendre|donner|melanger|combiner|boire)\\W+(\\w+\\W+){0,4}MED",
+    "\\b(combien de\\W+(\\w+\\W+){0,2}MED|quelle (dose|quantite|posologie)|quel (medicament|antidouleur|antibiotique))\\b",
+    "MED\\W+(\\w+\\W+){0,5}(en meme temps|ensemble|avec de l'?alcool)\\W*\\?"
+  ]
+}
