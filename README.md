@@ -56,15 +56,13 @@ If Ollama is not running, the app still answers: emergency red flags work withou
 
 ## 4. Architecture
 
-The DeltaTech MVP consists of a Flask web application, a rule-based emergency detection layer, and a local llama3.2 language model running through Ollama.
+A Flask web app, two rule layers and a local llama3.2 3B model served by Ollama. Every message goes through:
 
-Patient messages are first checked against predefined red-flag rules in English and French (including overdoses). If an emergency symptom is detected, the system immediately recommends calling 112 or visiting the emergency department without consulting the model; for suicidal thoughts it also shows the SOS Détresse line (45 45 45).
+1. **Red-flag rules** (English and French, including overdoses): an emergency goes straight to 112, without the model. Suicidal thoughts also get the SOS Détresse line (45 45 45).
+2. **Medication rule**: questions about medicines or doses go to a pharmacist (OUT_OF_SCOPE).
+3. **Model** (loaded at start-up): must answer one of eight outcomes: EMERGENCY, OUT_OF_HOURS_GP, GP, SPECIALIST, DENTIST, SELF_CARE, NEEDS_MORE_INFO, OUT_OF_SCOPE.
 
-Next, a medication rule catches questions asking for advice about a medicine or a dose and sends the patient to a pharmacist (OUT_OF_SCOPE), again without the model.
-
-Other messages are sent to the llama3.2 3B model via Ollama, which is loaded when the app starts and kept in memory. The model recommends one of eight outcomes: EMERGENCY, OUT_OF_HOURS_GP, GP, SPECIALIST, DENTIST, SELF_CARE, NEEDS_MORE_INFO or OUT_OF_SCOPE.
-
-Only predefined outcomes are accepted. Invalid outputs, connection failures, or model timeouts result in a safe fallback recommendation directing the user to contact a GP.
+An invalid answer, a failure or no answer within 20 s gives a safe default: contact your GP today. Every triage is logged on the server; no patient data leaves it.
 
 See `docs/Architecture-final.png` for the system architecture diagram (source: `docs/architecture-final.mmd`).
 
