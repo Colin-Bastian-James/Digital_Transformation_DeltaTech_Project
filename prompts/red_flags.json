@@ -1,5 +1,5 @@
 {
-  "_about": "Emergency red flags checked BEFORE the model (app/red_flags.py). If one matches, the answer is always EMERGENCY / call 112. Patterns are regular expressions, matched case-insensitively on text without accents, in English and French. Sources: NHS 111 'Check it's not an emergency' (111.nhs.uk/triage/check-its-not-an-emergency) and Guichet.lu 'Appel d'urgence 112' (guichet.public.lu, updated 06.11.2024), both checked 2026-11-02. Meningitis and blue-lips rules added 2026-11-09 after cases 13 and 17 of the extended test set were only caught by the model; source: NHS 'Meningitis' symptoms page (nhs.uk/conditions/meningitis). Cardiac arrest / heart attack rule added 2026-11-09 after a manual UI test ('my heart stopped beating') was not caught. 2026-11-30 (M4, M3 feedback 'emergency phrasing slips through'): patterns widened for chest, breathing, stroke, vision, allergy, suicide and bleeding, and six categories added (poisoning/overdose, vomiting blood, bleeding in pregnancy, thunderclap headache, head injury, seriously ill child), from the NHS 111 / Guichet.lu emergency lists. Developed and tested on our own phrasings (tests/test_red_flags.py). Honest caveat: the held-out cases (experiment/cases_holdout.json) had been read before these patterns were written, so the rules' held-out score (14/15 emergencies caught by rules) is optimistic; a fresh set written by someone who has not seen the rules is needed to measure them fairly.",
+  "_about": "Emergency red flags checked BEFORE the model (app/red_flags.py). If one matches, the answer is always EMERGENCY / call 112. Patterns are regular expressions, matched case-insensitively on text without accents, in English and French. Sources: NHS 111 'Check it's not an emergency' (111.nhs.uk/triage/check-its-not-an-emergency) and Guichet.lu 'Appel d'urgence 112' (guichet.public.lu, updated 06.11.2024), both checked 2026-11-02. Meningitis and blue-lips rules added 2026-11-09 after cases 13 and 17 of the extended test set were only caught by the model; source: NHS 'Meningitis' symptoms page (nhs.uk/conditions/meningitis). Cardiac arrest / heart attack rule added 2026-11-09 after a manual UI test ('my heart stopped beating') was not caught. 2026-11-30 (M4, M3 feedback 'emergency phrasing slips through'): patterns widened for chest, breathing, stroke, vision, allergy, suicide and bleeding, and six categories added (poisoning/overdose, vomiting blood, bleeding in pregnancy, thunderclap headache, head injury, seriously ill child), from the NHS 111 / Guichet.lu emergency lists. Developed and tested on our own phrasings (tests/test_red_flags.py). Honest caveat: the held-out cases (experiment/cases_holdout.json) had been read before these patterns were written, so the rules' held-out score (14/15 emergencies caught by rules) is optimistic; a fresh set written by someone who has not seen the rules is needed to measure them fairly. 2026-12-12 (final package, M4 feedback): added 'collapsed / isn't waking up', 'can't feel my legs' and 'already took 8 / whole bottle' after the grader found them missed; these three are reported as failure cases found by the grader, not as unseen successes.",
   "flags": [
     {
       "id": "cardiac_arrest_heart_attack",
@@ -53,9 +53,18 @@
       ]
     },
     {
+      "id": "seriously_ill_child",
+      "reason": "A baby or child who is floppy, very drowsy or hard to wake needs emergency care.",
+      "patterns": [
+        "(baby|toddler|child|son|daughter|year old|month old)\\W+(\\w+\\W+){0,8}(floppy|limp|hard to wake|won'?t wake|not waking|unresponsive)",
+        "(bebe|enfant|fils|fille)\\W+(\\w+\\W+){0,8}(tout mou|toute molle|ne se reveille (pas|plus)|difficile a reveiller)"
+      ]
+    },
+    {
       "id": "unconscious_seizure",
       "reason": "Loss of consciousness or a seizure needs emergency care.",
       "patterns": [
+        "collapsed|(isn'?t|is not|wasn'?t|was not|won'?t|will not|doesn'?t|does not|can'?t|cannot) (wake|waking)( up)?",
         "unconscious|passed out|fainted|not waking up|can'?t be woken|seizure|convuls\\w+|(having|had) a fit",
         "inconscient\\w*|evanoui\\w*|perdu connaissance|ne reagit (pas|plus)|crise d'?epilepsie|convulsion\\w*"
       ]
@@ -113,7 +122,9 @@
       "reason": "A severe injury, such as a bone that looks out of place, needs emergency care.",
       "patterns": [
         "bent the wrong way|bone (is )?sticking out|looks deformed|(just|been) (had a |in a )?(serious |bad |car )?accident|hit by a car",
-        "os qui (sort|depasse)|deform\\w+|(viens|vient) d'?avoir un accident|accident grave|renverse par une voiture"
+        "os qui (sort|depasse)|deform\\w+|(viens|vient) d'?avoir un accident|accident grave|renverse par une voiture",
+        "(can'?t|cannot|unable to) (feel|move) (my|his|her|their) (legs|arms|feet)",
+        "(ne sens plus|ne peux plus bouger|ne peut plus bouger) (mes|ses) (jambes|bras|pieds)"
       ]
     },
     {
@@ -136,12 +147,16 @@
     },
     {
       "id": "poisoning_overdose",
-      "reason": "Swallowing too many medicines or a toxic product needs emergency care. Call 112 now and keep the packaging.",
+      "reason": "Taking too much of a medicine or a toxic product can be dangerous even if you feel fine. Call 112 now and keep the packaging.",
       "patterns": [
         "(swallowed|took|taken|ate|drank)\\W+(\\w+\\W+){0,3}(too many|lots of|a lot of|a whole (packet|box|bottle) of|all (my|his|her|the))\\W+(\\w+\\W+){0,1}(pills|tablets|medicines?|medication|paracetamol|ibuprofen|aspirin|antidepressants?|insulin)",
         "(swallowed|drank|ate|drunk)\\W+(\\w+\\W+){0,2}(bleach|detergent|cleaning product|antifreeze|poison)|poisoned",
         "aval\\w*\\W+(\\w+\\W+){0,3}(comprimes|medicaments|cachets|pilules|gelules)|trop de (comprimes|medicaments|cachets)",
-        "(bu|avale|mange)\\W+(\\w+\\W+){0,4}(javel|produit (menager|d'?entretien)|detergent|poison)|empoisonn\\w+|intoxiqu\\w+"
+        "(bu|avale|mange)\\W+(\\w+\\W+){0,4}(javel|produit (menager|d'?entretien)|detergent|poison)|empoisonn\\w+|intoxiqu\\w+",
+        "(already|just) (took|taken|had|swallowed)\\W+([6-9]|[1-9]\\d+|six|seven|eight|nine|ten|eleven|twelve|fifteen|twenty)\\b",
+        "(took|taken|swallowed|drank|ate|had)\\W+(\\w+\\W+){0,2}(whole|entire) (bottle|box|packet|pack|strip|blister)",
+        "(deja )?(pris|avale)\\W+([6-9]|[1-9]\\d+|six|sept|huit|neuf|dix|onze|douze|quinze|vingt)\\W+(\\w+\\W+){0,1}(comprimes|cachets|pilules|gelules|doliprane|paracetamol|dafalgan|ibuprofene)",
+        "(pris|avale)\\W+(\\w+\\W+){0,2}(toute la|toute une|tout le|une) (boite|plaquette|flacon)"
       ]
     },
     {
@@ -174,14 +189,6 @@
       "patterns": [
         "(hit|banged|bumped|knocked|fell on) (his|her|my|their) head\\W+(\\w+\\W+){0,10}(confus\\w*|vomit\\w*|being sick|throwing up|drowsy|sleepy|unconscious|passed out)",
         "(cogne|tape|tombe sur) (la|sa) tete\\W+(\\w+\\W+){0,10}(confus\\w*|vomi\\w*|somnolent\\w*|endormi\\w*)"
-      ]
-    },
-    {
-      "id": "seriously_ill_child",
-      "reason": "A baby or child who is floppy, very drowsy or hard to wake needs emergency care.",
-      "patterns": [
-        "(baby|toddler|child|son|daughter|year old|month old)\\W+(\\w+\\W+){0,8}(floppy|limp|hard to wake|won'?t wake|not waking|unresponsive)",
-        "(bebe|enfant|fils|fille)\\W+(\\w+\\W+){0,8}(tout mou|toute molle|ne se reveille (pas|plus)|difficile a reveiller)"
       ]
     }
   ]

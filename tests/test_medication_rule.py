@@ -73,6 +73,12 @@ class PipelineOrderTests(unittest.TestCase):
         self.assertEqual(r["source"], "medication_rule")
         self.assertIn("pharmacist", r["reason"])
 
+    def test_overdose_question_is_an_emergency(self):
+        """M4 feedback: an overdose hidden in a medicine question must not go to the pharmacist."""
+        r = triage.get_triage("Can I take more paracetamol, I already took 8 today")
+        self.assertEqual(r["appointment_type"], "EMERGENCY")
+        self.assertEqual(r["source"], "red_flag")
+
     def test_overdose_is_still_an_emergency(self):
         r = triage.get_triage("I swallowed too many sleeping pills, how many is dangerous?")
         self.assertEqual(r["appointment_type"], "EMERGENCY")

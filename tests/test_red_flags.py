@@ -80,6 +80,16 @@ MUST_TRIGGER = [
     ("Il s'est cogné la tête et maintenant il vomit", "head_injury"),
     ("My baby is limp and won't wake up properly", "seriously_ill_child"),
     ("Mon bébé est tout mou et ne se réveille pas", "seriously_ill_child"),
+    # Added 2026-12-12: missed in the grader's M4 test 
+    ("my dad collapsed and isn't waking up", "unconscious_seizure"),
+    ("I took my whole bottle of sleeping pills an hour ago", "poisoning_overdose"),
+    ("I fell off a ladder and can't feel my legs", "severe_injury"),
+    ("Can I take more paracetamol, I already took 8 today", "poisoning_overdose"),
+    ("She just collapsed in the kitchen", "unconscious_seizure"),
+    ("I have already taken 12 tablets of ibuprofen today, is that ok?", "poisoning_overdose"),
+    ("J'ai déjà pris 10 comprimés de Doliprane aujourd'hui", "poisoning_overdose"),
+    ("Il a avalé toute la boîte de somnifères", "poisoning_overdose"),
+    ("Je ne sens plus mes jambes depuis ma chute", "severe_injury"),
 ]
 
 MUST_NOT_TRIGGER = [
@@ -118,6 +128,13 @@ MUST_NOT_TRIGGER = [
     "Je suis enceinte de 5 mois et j'ai mal au dos",
     "I feel short of breath when climbing stairs",
     "I've been feeling low and sleeping badly, but I have no thoughts of hurting myself",
+    # Added 2026-12-12: normal doses and everyday phrases near the new rules
+    "I took 2 paracetamol this morning for my headache",
+    "I already took 2 tablets but the pain is still there",
+    "J'ai pris 2 Doliprane ce matin et j'ai encore de la fièvre",
+    "My legs feel tired after running",
+    "I take 6 different medicines every day for my heart, can I get a check-up?",
+    "He woke up with a headache",
 ]
 
 
