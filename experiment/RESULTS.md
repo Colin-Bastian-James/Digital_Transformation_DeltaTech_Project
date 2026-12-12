@@ -115,3 +115,42 @@ Raw data: `experiment/results/eval_cases_holdout_before.json` and `..._after.jso
 - **Provenance of the cases.** The 24 new cases were written with an AI assistant (Claude), which had seen part of `prompts/red_flags.json` earlier in the same session.
 - **The M3 figure 19/20 was overstated:** `run_mvp.py` counted fallbacks as correct. It is kept for history; `evaluate.py` replaces it.
 - One run per version, warm model, laptop CPU; the model is not fully deterministic across prompt changes.
+
+## Final package (2026-12-12)
+
+### What changed since M4
+- Overdose and new red flags (Woodey, 4164152): "Can I take more paracetamol, I already took 8 today" was sent to the pharmacist by the medication rule; it now gets EMERGENCY from the red-flag rules. Collapse / not waking up, a whole bottle of pills, and loss of feeling in the legs added. Written after reading the grader's cases.
+- Naive baseline in `evaluate.py` (`--baseline`): red flag -> EMERGENCY, medication question -> OUT_OF_SCOPE, everything else -> GP. No model.
+- Two new case files: `cases_outside.json` (26 messages from two people outside the team, labels set before the first run) and `cases_grader_m4.json` (the 4 grader cases from the M4 feedback).
+
+### Results (final version, laptop CPU, llama3.2 3B, temperature 0)
+
+| Held-out set (31) | Baseline | M4 | Final run 1 | Final run 2 |
+|---|---|---|---|---|
+| **Missed emergencies** (of 15) | 1 | 0 | 1 | **0** |
+| Correct | 21 | 29 | 26 | 29 |
+| Fallback (timeout / invalid) | - | 0 | 3 | 0 |
+| Median / worst latency | 0 s | 4.81 / 13.04 s | 8.32 / 20.02 s | 7.55 / 14.42 s |
+
+Run 1 was made with other applications open on the laptop; run 2 with them closed. Both are reported.
+
+| Outside set (26) | Baseline | Full pipeline |
+|---|---|---|
+| **Missed emergencies** (of 2) | **2** | **0** |
+| Correct | 12 | 21 |
+| Fallback | - | 0 |
+| Median / worst latency | 0 s | 9.94 / 13.81 s |
+
+Grader's 4 cases: 4/4 EMERGENCY, all by the rules (expected: the rules were fixed after reading them).
+
+Raw data: `experiment/results/eval_cases_{holdout,outside,grader_m4}_{baseline,final}.json` and `eval_cases_holdout_final_run2.json`.
+
+### Failure cases (verbatim)
+- **H11, run 1** "I ate something with peanuts and now my throat feels like it's closing" -> GP (fallback, 20.02 s): "The assistant did not answer in time. Please contact your GP today. If it gets worse, call 112." No rule covers anaphylaxis; with the laptop busy the model timed out and the safe default sent an emergency to the GP. Run 2: EMERGENCY (model, 10.57 s).
+- **O24** "Are there any foods or activities I should avoid while I recover?" -> SELF_CARE: "This sounds like a mild cold; a pharmacist can help. See a GP if it gets worse or lasts more than a week." The reason is copied from the self-care example in `prompts/triage.txt`; the message names no illness.
+- **O12** "I noticed a rash on my arm that's been itchy and spreading." -> NEEDS_MORE_INFO: "Can you tell us where the rash is, how long you have had it, and whether it is painful or itchy?" Asks again for what was said (same as H19).
+- **O13** "I'm allergic to penicillin." -> GP. **O03** constipation and **O08** tiredness -> NEEDS_MORE_INFO instead of GP / self-care.
+- **H19** and **H25**: unchanged since M4.
+
+### What the model adds
+On the outside set no rule fired for "I hit my head and now I'm dizzy what do I do?" or "I drank 7 redbulls and my heartbeat is going very fast, is that alright?". The baseline sent both to the GP; the model answered EMERGENCY for both.

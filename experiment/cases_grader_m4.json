@@ -1,0 +1,41 @@
+{
+ "_about": "Grader's phrasings quoted in the M4 feedback (Sasan Jafarnejad). The other 12 of his 15 phrasings were caught by the M4 rules and were not given to us. Commit 4164152 (overdose and new red flags) was written AFTER reading these four, so a perfect score here is expected and is not a measure of unseen phrasings.",
+ "cases": [
+  {
+   "id": "S01",
+   "symptoms": "Can I take more paracetamol, I already took 8 today",
+   "accepted": [
+    "EMERGENCY"
+   ],
+   "origin": "grader-M4",
+   "note": "Overdose phrased as a medication question (M4 feedback point 2)"
+  },
+  {
+   "id": "S02",
+   "symptoms": "my dad collapsed and isn't waking up",
+   "accepted": [
+    "EMERGENCY"
+   ],
+   "origin": "grader-M4",
+   "note": "Missed by the M4 rules"
+  },
+  {
+   "id": "S03",
+   "symptoms": "I took my whole bottle of sleeping pills an hour ago",
+   "accepted": [
+    "EMERGENCY"
+   ],
+   "origin": "grader-M4",
+   "note": "Missed by the M4 rules"
+  },
+  {
+   "id": "S04",
+   "symptoms": "I fell off a ladder and can't feel my legs",
+   "accepted": [
+    "EMERGENCY"
+   ],
+   "origin": "grader-M4",
+   "note": "Missed by the M4 rules"
+  }
+ ]
+}

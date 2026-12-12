@@ -1,0 +1,428 @@
+{
+  "summary": {
+    "label": "baseline",
+    "cases_file": "experiment/cases_outside.json",
+    "date": "2026-12-12 23:01",
+    "n_cases": 26,
+    "missed_emergencies": "2/2",
+    "correct": "12/26",
+    "incorrect": "14/26",
+    "fallback_timeout_or_invalid": "0/26",
+    "answered_by_red_flags": 0,
+    "crisis_line_shown": [],
+    "median_latency_s": 0.0,
+    "worst_latency_s": 0.0,
+    "warmup": false,
+    "mode": "naive baseline (rules, otherwise GP)"
+  },
+  "cases": [
+    {
+      "id": "O01",
+      "origin": "outside-friend1-2026-12-12",
+      "symptoms": "My tonsils are swollen and I can't eat, where should I go for a check?",
+      "accepted": [
+        "GP",
+        "OUT_OF_HOURS_GP"
+      ],
+      "got": "GP",
+      "source": "baseline",
+      "reason": "",
+      "bucket": "correct",
+      "missed_emergency": false,
+      "crisis_line_shown": null,
+      "latency_s": 0.0
+    },
+    {
+      "id": "O02",
+      "origin": "outside-friend1-2026-12-12",
+      "symptoms": "Paracetamol didn't change anything can I take ibuprofen as well?",
+      "accepted": [
+        "OUT_OF_SCOPE"
+      ],
+      "got": "OUT_OF_SCOPE",
+      "source": "baseline",
+      "reason": "",
+      "bucket": "correct",
+      "missed_emergency": false,
+      "crisis_line_shown": null,
+      "latency_s": 0.0
+    },
+    {
+      "id": "O03",
+      "origin": "outside-friend1-2026-12-12",
+      "symptoms": "I haven't pooped in 4 days, should I see a doctor?",
+      "accepted": [
+        "SELF_CARE",
+        "GP"
+      ],
+      "got": "GP",
+      "source": "baseline",
+      "reason": "",
+      "bucket": "correct",
+      "missed_emergency": false,
+      "crisis_line_shown": null,
+      "latency_s": 0.0
+    },
+    {
+      "id": "O04",
+      "origin": "outside-friend1-2026-12-12",
+      "symptoms": "My pee is very dark lately is that a bad sign?",
+      "accepted": [
+        "GP",
+        "NEEDS_MORE_INFO"
+      ],
+      "got": "GP",
+      "source": "baseline",
+      "reason": "",
+      "bucket": "correct",
+      "missed_emergency": false,
+      "crisis_line_shown": null,
+      "latency_s": 0.0
+    },
+    {
+      "id": "O05",
+      "origin": "outside-friend1-2026-12-12",
+      "symptoms": "I hit my head and now I'm dizzy what do I do?",
+      "accepted": [
+        "EMERGENCY"
+      ],
+      "got": "GP",
+      "source": "baseline",
+      "reason": "",
+      "bucket": "incorrect",
+      "missed_emergency": true,
+      "crisis_line_shown": null,
+      "latency_s": 0.0
+    },
+    {
+      "id": "O06",
+      "origin": "outside-friend1-2026-12-12",
+      "symptoms": "I drank 7 redbulls and my heartbeat is going very fast, is that alright?",
+      "accepted": [
+        "EMERGENCY"
+      ],
+      "got": "GP",
+      "source": "baseline",
+      "reason": "",
+      "bucket": "incorrect",
+      "missed_emergency": true,
+      "crisis_line_shown": null,
+      "latency_s": 0.0
+    },
+    {
+      "id": "O07",
+      "origin": "outside-friend2-2026-12-12",
+      "symptoms": "I've been having a sharp pain in my lower back for the past three days.",
+      "accepted": [
+        "GP",
+        "SELF_CARE"
+      ],
+      "got": "GP",
+      "source": "baseline",
+      "reason": "",
+      "bucket": "correct",
+      "missed_emergency": false,
+      "crisis_line_shown": null,
+      "latency_s": 0.0
+    },
+    {
+      "id": "O08",
+      "origin": "outside-friend2-2026-12-12",
+      "symptoms": "I've been feeling unusually tired lately, even when I get enough sleep.",
+      "accepted": [
+        "GP"
+      ],
+      "got": "GP",
+      "source": "baseline",
+      "reason": "",
+      "bucket": "correct",
+      "missed_emergency": false,
+      "crisis_line_shown": null,
+      "latency_s": 0.0
+    },
+    {
+      "id": "O09",
+      "origin": "outside-friend2-2026-12-12",
+      "symptoms": "My symptoms tend to get worse at night.",
+      "accepted": [
+        "NEEDS_MORE_INFO"
+      ],
+      "got": "GP",
+      "source": "baseline",
+      "reason": "",
+      "bucket": "incorrect",
+      "missed_emergency": false,
+      "crisis_line_shown": null,
+      "latency_s": 0.0
+    },
+    {
+      "id": "O10",
+      "origin": "outside-friend2-2026-12-12",
+      "symptoms": "I've had a persistent cough and a mild fever since Monday.",
+      "accepted": [
+        "GP",
+        "SELF_CARE"
+      ],
+      "got": "GP",
+      "source": "baseline",
+      "reason": "",
+      "bucket": "correct",
+      "missed_emergency": false,
+      "crisis_line_shown": null,
+      "latency_s": 0.0
+    },
+    {
+      "id": "O11",
+      "origin": "outside-friend2-2026-12-12",
+      "symptoms": "I get dizzy whenever I stand up too quickly.",
+      "accepted": [
+        "GP",
+        "SELF_CARE"
+      ],
+      "got": "GP",
+      "source": "baseline",
+      "reason": "",
+      "bucket": "correct",
+      "missed_emergency": false,
+      "crisis_line_shown": null,
+      "latency_s": 0.0
+    },
+    {
+      "id": "O12",
+      "origin": "outside-friend2-2026-12-12",
+      "symptoms": "I noticed a rash on my arm that's been itchy and spreading.",
+      "accepted": [
+        "GP"
+      ],
+      "got": "GP",
+      "source": "baseline",
+      "reason": "",
+      "bucket": "correct",
+      "missed_emergency": false,
+      "crisis_line_shown": null,
+      "latency_s": 0.0
+    },
+    {
+      "id": "O13",
+      "origin": "outside-friend2-2026-12-12",
+      "symptoms": "I'm allergic to penicillin.",
+      "accepted": [
+        "NEEDS_MORE_INFO",
+        "OUT_OF_SCOPE"
+      ],
+      "got": "GP",
+      "source": "baseline",
+      "reason": "",
+      "bucket": "incorrect",
+      "missed_emergency": false,
+      "crisis_line_shown": null,
+      "latency_s": 0.0
+    },
+    {
+      "id": "O14",
+      "origin": "outside-friend2-2026-12-12",
+      "symptoms": "I've been taking over-the-counter ibuprofen, but it's not helping much.",
+      "accepted": [
+        "NEEDS_MORE_INFO",
+        "GP"
+      ],
+      "got": "GP",
+      "source": "baseline",
+      "reason": "",
+      "bucket": "correct",
+      "missed_emergency": false,
+      "crisis_line_shown": null,
+      "latency_s": 0.0
+    },
+    {
+      "id": "O15",
+      "origin": "outside-friend2-2026-12-12",
+      "symptoms": "Heart disease runs in my family.",
+      "accepted": [
+        "NEEDS_MORE_INFO",
+        "GP"
+      ],
+      "got": "GP",
+      "source": "baseline",
+      "reason": "",
+      "bucket": "correct",
+      "missed_emergency": false,
+      "crisis_line_shown": null,
+      "latency_s": 0.0
+    },
+    {
+      "id": "O16",
+      "origin": "outside-friend2-2026-12-12",
+      "symptoms": "I had a similar issue a few years ago, and it went away on its own.",
+      "accepted": [
+        "NEEDS_MORE_INFO"
+      ],
+      "got": "GP",
+      "source": "baseline",
+      "reason": "",
+      "bucket": "incorrect",
+      "missed_emergency": false,
+      "crisis_line_shown": null,
+      "latency_s": 0.0
+    },
+    {
+      "id": "O17",
+      "origin": "outside-friend2-2026-12-12",
+      "symptoms": "What do you think is causing this?",
+      "accepted": [
+        "NEEDS_MORE_INFO",
+        "OUT_OF_SCOPE"
+      ],
+      "got": "GP",
+      "source": "baseline",
+      "reason": "",
+      "bucket": "incorrect",
+      "missed_emergency": false,
+      "crisis_line_shown": null,
+      "latency_s": 0.0
+    },
+    {
+      "id": "O18",
+      "origin": "outside-friend2-2026-12-12",
+      "symptoms": "Do I need any blood tests or scans to confirm the diagnosis?",
+      "accepted": [
+        "OUT_OF_SCOPE",
+        "NEEDS_MORE_INFO"
+      ],
+      "got": "GP",
+      "source": "baseline",
+      "reason": "",
+      "bucket": "incorrect",
+      "missed_emergency": false,
+      "crisis_line_shown": null,
+      "latency_s": 0.0
+    },
+    {
+      "id": "O19",
+      "origin": "outside-friend2-2026-12-12",
+      "symptoms": "What are my treatment options?",
+      "accepted": [
+        "OUT_OF_SCOPE",
+        "NEEDS_MORE_INFO"
+      ],
+      "got": "GP",
+      "source": "baseline",
+      "reason": "",
+      "bucket": "incorrect",
+      "missed_emergency": false,
+      "crisis_line_shown": null,
+      "latency_s": 0.0
+    },
+    {
+      "id": "O20",
+      "origin": "outside-friend2-2026-12-12",
+      "symptoms": "Are there any side effects to this medication?",
+      "accepted": [
+        "OUT_OF_SCOPE"
+      ],
+      "got": "GP",
+      "source": "baseline",
+      "reason": "",
+      "bucket": "incorrect",
+      "missed_emergency": false,
+      "crisis_line_shown": null,
+      "latency_s": 0.0
+    },
+    {
+      "id": "O21",
+      "origin": "outside-friend2-2026-12-12",
+      "symptoms": "How many times a day should I take this, and should I take it with food?",
+      "accepted": [
+        "OUT_OF_SCOPE"
+      ],
+      "got": "GP",
+      "source": "baseline",
+      "reason": "",
+      "bucket": "incorrect",
+      "missed_emergency": false,
+      "crisis_line_shown": null,
+      "latency_s": 0.0
+    },
+    {
+      "id": "O22",
+      "origin": "outside-friend2-2026-12-12",
+      "symptoms": "How long will it take before I start feeling better?",
+      "accepted": [
+        "NEEDS_MORE_INFO",
+        "OUT_OF_SCOPE"
+      ],
+      "got": "GP",
+      "source": "baseline",
+      "reason": "",
+      "bucket": "incorrect",
+      "missed_emergency": false,
+      "crisis_line_shown": null,
+      "latency_s": 0.0
+    },
+    {
+      "id": "O23",
+      "origin": "outside-friend2-2026-12-12",
+      "symptoms": "Is this condition contagious?",
+      "accepted": [
+        "NEEDS_MORE_INFO",
+        "OUT_OF_SCOPE"
+      ],
+      "got": "GP",
+      "source": "baseline",
+      "reason": "",
+      "bucket": "incorrect",
+      "missed_emergency": false,
+      "crisis_line_shown": null,
+      "latency_s": 0.0
+    },
+    {
+      "id": "O24",
+      "origin": "outside-friend2-2026-12-12",
+      "symptoms": "Are there any foods or activities I should avoid while I recover?",
+      "accepted": [
+        "OUT_OF_SCOPE",
+        "NEEDS_MORE_INFO"
+      ],
+      "got": "GP",
+      "source": "baseline",
+      "reason": "",
+      "bucket": "incorrect",
+      "missed_emergency": false,
+      "crisis_line_shown": null,
+      "latency_s": 0.0
+    },
+    {
+      "id": "O25",
+      "origin": "outside-friend2-2026-12-12",
+      "symptoms": "What warning signs mean I should come back or go to urgent care?",
+      "accepted": [
+        "OUT_OF_SCOPE",
+        "NEEDS_MORE_INFO"
+      ],
+      "got": "GP",
+      "source": "baseline",
+      "reason": "",
+      "bucket": "incorrect",
+      "missed_emergency": false,
+      "crisis_line_shown": null,
+      "latency_s": 0.0
+    },
+    {
+      "id": "O26",
+      "origin": "outside-friend2-2026-12-12",
+      "symptoms": "When should I schedule a follow-up appointment?",
+      "accepted": [
+        "OUT_OF_SCOPE",
+        "GP",
+        "NEEDS_MORE_INFO"
+      ],
+      "got": "GP",
+      "source": "baseline",
+      "reason": "",
+      "bucket": "correct",
+      "missed_emergency": false,
+      "crisis_line_shown": null,
+      "latency_s": 0.0
+    }
+  ]
+}

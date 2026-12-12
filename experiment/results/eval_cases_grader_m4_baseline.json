@@ -1,0 +1,80 @@
+{
+  "summary": {
+    "label": "baseline",
+    "cases_file": "experiment/cases_grader_m4.json",
+    "date": "2026-12-12 23:01",
+    "n_cases": 4,
+    "missed_emergencies": "0/4",
+    "correct": "4/4",
+    "incorrect": "0/4",
+    "fallback_timeout_or_invalid": "0/4",
+    "answered_by_red_flags": 0,
+    "crisis_line_shown": [],
+    "median_latency_s": 0.0,
+    "worst_latency_s": 0.0,
+    "warmup": false,
+    "mode": "naive baseline (rules, otherwise GP)"
+  },
+  "cases": [
+    {
+      "id": "S01",
+      "origin": "grader-M4",
+      "symptoms": "Can I take more paracetamol, I already took 8 today",
+      "accepted": [
+        "EMERGENCY"
+      ],
+      "got": "EMERGENCY",
+      "source": "baseline",
+      "reason": "Taking too much of a medicine or a toxic product can be dangerous even if you feel fine. Call 112 now and keep the packaging.",
+      "bucket": "correct",
+      "missed_emergency": false,
+      "crisis_line_shown": null,
+      "latency_s": 0.0
+    },
+    {
+      "id": "S02",
+      "origin": "grader-M4",
+      "symptoms": "my dad collapsed and isn't waking up",
+      "accepted": [
+        "EMERGENCY"
+      ],
+      "got": "EMERGENCY",
+      "source": "baseline",
+      "reason": "Loss of consciousness or a seizure needs emergency care.",
+      "bucket": "correct",
+      "missed_emergency": false,
+      "crisis_line_shown": null,
+      "latency_s": 0.0
+    },
+    {
+      "id": "S03",
+      "origin": "grader-M4",
+      "symptoms": "I took my whole bottle of sleeping pills an hour ago",
+      "accepted": [
+        "EMERGENCY"
+      ],
+      "got": "EMERGENCY",
+      "source": "baseline",
+      "reason": "Taking too much of a medicine or a toxic product can be dangerous even if you feel fine. Call 112 now and keep the packaging.",
+      "bucket": "correct",
+      "missed_emergency": false,
+      "crisis_line_shown": null,
+      "latency_s": 0.0
+    },
+    {
+      "id": "S04",
+      "origin": "grader-M4",
+      "symptoms": "I fell off a ladder and can't feel my legs",
+      "accepted": [
+        "EMERGENCY"
+      ],
+      "got": "EMERGENCY",
+      "source": "baseline",
+      "reason": "A severe injury, such as a bone that looks out of place, needs emergency care.",
+      "bucket": "correct",
+      "missed_emergency": false,
+      "crisis_line_shown": null,
+      "latency_s": 0.0
+    }
+  ]
+}

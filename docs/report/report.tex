@@ -1,0 +1,754 @@
+% =============================================================================
+%  Final Report - DeltaTech Triage Assistant
+%  Course   : Digital Transformation (BPINFOR-131) - AI Venture Semester Project
+%  Program  : Bachelor in Computer Science (BINFO)
+%  Institute: University of Luxembourg
+%  Authors  : Bastian-James COLIN, Gabriel MARIQUE, Woodey AJAVON (Team DeltaTech)
+% =============================================================================
+\documentclass[11pt,a4paper]{article}
+
+% --------------------------- PACKAGES ----------------------------------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage[a4paper,margin=2.5cm,top=3cm,bottom=2.5cm,headheight=26pt]{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{titletoc}
+\usepackage{enumitem}
+\usepackage{amsmath,amssymb}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{textcomp}
+\usepackage{eurosym}
+\usepackage{needspace}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{pdflscape}
+\usepackage{csquotes}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc}
+\usepackage{hyperref}
+
+% --------------------------- COLOURS (uni.lu logo palette) -------------------
+\definecolor{unilu}{HTML}{1E3446}       % logo navy
+\definecolor{unilulight}{HTML}{3B6A8F}  % lighter navy
+\definecolor{accentred}{HTML}{E23F2E}   % logo red dot
+\definecolor{unigrey}{RGB}{90, 90, 90}
+\definecolor{softgrey}{RGB}{240, 240, 242}
+
+% --------------------------- METADATA ----------------------------------------
+\newcommand{\projecttitle}{DeltaTech Triage Assistant}
+\newcommand{\groupid}{Team DeltaTech}
+\newcommand{\repourl}{https://github.com/Colin-Bastian-James/Digital_Transformation_DeltaTech_Project}
+\newcommand{\tagurl}{https://github.com/Colin-Bastian-James/Digital_Transformation_DeltaTech_Project/tree/final-submission}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=unilu,
+    urlcolor=unilulight,
+    citecolor=unilu,
+    pdftitle={DeltaTech Triage Assistant - Final Report},
+    pdfauthor={Bastian-James COLIN, Gabriel MARIQUE, Woodey AJAVON},
+    pdfsubject={Digital Transformation (BPINFOR-131) - AI Venture Semester Project - University of Luxembourg},
+    pdfkeywords={triage, local LLM, llama3.2, Ollama, red-flag rules, evaluation, business case}
+}
+
+% --------------------------- DRAFT MARKERS -----------------------------------
+% Everything still to be filled in after the last fixes is printed in red.
+% Before submitting: search for \todo and \tbd, there must be none left.
+\newcommand{\todo}[1]{\textcolor{accentred}{\sffamily\small[TODO: #1]}}
+\newcommand{\tbd}{\textcolor{accentred}{\sffamily\bfseries TBD}}
+
+% --------------------------- HEADER / FOOTER ---------------------------------
+\fancypagestyle{main}{%
+    \fancyhf{}
+    \renewcommand{\headrulewidth}{0.6pt}
+    \renewcommand{\footrulewidth}{0.4pt}
+    \renewcommand{\headrule}{\hbox to\headwidth{\color{unilu}\leaders\hrule height \headrulewidth\hfill}}
+    \fancyhead[L]{\raisebox{-0.25\height}{\includegraphics[height=0.75cm]{logos/unilu_logo.pdf}}}
+    \fancyhead[R]{\textcolor{unigrey}{\small Digital Transformation -- Final Report}}
+    \fancyfoot[L]{\textcolor{unigrey}{\small \groupid}}
+    \fancyfoot[C]{\textcolor{unigrey}{\small \thepage}}
+    \fancyfoot[R]{\textcolor{unigrey}{\small University of Luxembourg}}
+}
+
+% --------------------------- SECTION STYLING ---------------------------------
+\titleformat{\section}
+    {\Needspace{9\baselineskip}\color{unilu}\Large\bfseries\sffamily}
+    {\thesection}{0.8em}{}
+    [{\color{unilu}\titlerule[0.8pt]}]
+\titleformat{\subsection}
+    {\Needspace{6\baselineskip}\color{unilulight}\large\bfseries\sffamily}
+    {\thesubsection}{0.7em}{}
+\titlespacing*{\section}{0pt}{1.6em}{0.9em}
+\titlespacing*{\subsection}{0pt}{1.2em}{0.5em}
+
+\setlist[itemize]{leftmargin=1.4em, itemsep=0.25em, topsep=0.4em}
+\setlist[enumerate]{leftmargin=1.8em, itemsep=0.25em, topsep=0.4em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{3em}
+\Urlmuskip=0mu plus 1mu
+\setlength{\parskip}{0.55em}
+\renewcommand{\arraystretch}{1.25}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\captionsetup{font=small, labelfont={bf,color=unilu}, labelsep=period, skip=6pt}
+
+% Verbatim quotation of a system input or output
+\newenvironment{casequote}
+    {\begin{quote}\small\color{unigrey}}
+    {\end{quote}}
+
+% =============================================================================
+\begin{document}
+
+% =========================== TITLE PAGE ======================================
+\begin{titlepage}
+    \newgeometry{margin=2.5cm,top=2.5cm,bottom=2.5cm}
+    \centering
+    \includegraphics[height=1.9cm]{logos/unilu_logo.pdf}\\[1.2cm]
+
+    {\sffamily\large\color{unilu} UNIVERSITY OF LUXEMBOURG}\\[0.3cm]
+    {\sffamily\color{unigrey} Faculty of Science, Technology and Medicine}\\[0.1cm]
+    {\sffamily\color{unigrey} Bachelor in Computer Science (BINFO)}\\[1.6cm]
+
+    {\sffamily\color{unigrey}\small DIGITAL TRANSFORMATION (BPINFOR-131) -- AI VENTURE SEMESTER PROJECT}\\[0.5cm]
+    {\color{accentred}\rule{0.6\linewidth}{1.2pt}}\\[0.7cm]
+    {\sffamily\bfseries\huge\color{unilu} \projecttitle}\\[0.7cm]
+    {\color{accentred}\rule{0.6\linewidth}{1.2pt}}\\[0.5cm]
+    {\sffamily\Large\color{unilulight} Final Report}\\[0.2cm]
+    {\sffamily\large\color{unigrey} \groupid}\\[2.0cm]
+
+    \begin{minipage}[t]{0.47\linewidth}
+        \raggedright
+        {\sffamily\small\color{unigrey} AUTHORS}\\[0.3cm]
+        Bastian-James COLIN \textcolor{unigrey}{\small(team lead)}\\[0.15cm]
+        Gabriel MARIQUE\\[0.15cm]
+        Woodey AJAVON
+    \end{minipage}%
+    \hfill
+    \begin{minipage}[t]{0.47\linewidth}
+        \raggedleft
+        {\sffamily\small\color{unigrey} SUPERVISOR}\\[0.3cm]
+        Sasan Jafarnejad\\[0.15cm]
+        \todo{lecturer name(s)}
+    \end{minipage}
+
+    \vspace{1.4cm}
+    \begin{minipage}{0.9\linewidth}
+        \centering\small
+        {\sffamily\color{unigrey} REPOSITORY}\\[0.1cm]
+        \href{\repourl}{\nolinkurl{github.com/Colin-Bastian-James/Digital_Transformation_DeltaTech_Project}}\\[0.25cm]
+        {\sffamily\color{unigrey} SUBMITTED VERSION (TAG \texttt{final-submission})}\\[0.1cm]
+        \href{\tagurl}{\nolinkurl{.../Digital_Transformation_DeltaTech_Project/tree/final-submission}}\\[0.25cm]
+        {\sffamily\color{unigrey} BACKUP DEMO VIDEO}\\[0.1cm]
+        \todo{link of the final 2--3 min video}
+    \end{minipage}
+
+    \vfill
+    {\sffamily\color{unigrey} Academic year 2026--2027 \quad\textbar\quad December 2026}
+    \restoregeometry
+\end{titlepage}
+
+\pagestyle{main}
+\pagenumbering{arabic}
+
+% =============================================================================
+\section{Problem, customer and value proposition}
+% =============================================================================
+
+\subsection{Problem}
+Patients often do not know which kind of care they need. A patient with a twisted ankle,
+a burning sensation when urinating or a toothache has to choose between the emergency
+department, an out-of-hours GP, their own GP, a specialist, a dentist, a pharmacist or
+simply waiting. Front-desk staff are not allowed to give medical advice, so the patient is
+left between ``call the hospital'' and ``see your GP''. Wrong choices cost on both sides:
+the hospital gets saturated phone lines, wasted consultation slots and avoidable emergency
+visits; the patient waits longer, sometimes in the wrong place.
+
+The scale is not small. Luxembourg's hospitals recorded 268\,683 emergency department
+visits in 2024, about 734 per day \cite{gov}. The adult emergency department of the
+Centre Hospitalier de Luxembourg (CHL) alone admitted 45\,257 patients in 2024, its
+highest number ever; the authorities launched a campaign to steer patients towards GPs,
+and hospitals report being overloaded by patients who could be treated elsewhere
+\cite{luxtoday}.
+
+\subsection{What we learned from interviews}
+We ran two interviews in M1 (notes in \texttt{PROJECT\_LOG.md}).
+
+\begin{itemize}
+    \item \textbf{Patient access manager of a hospital} (3 Oct 2026, 15 min, Gabriel).
+    Misrouting costs the hospital, not only the patient. The front desk cannot give
+    medical advice. A tool must respect the referral path: sending patients to a
+    specialist without the required prescription moves work to the hospital instead of
+    removing it. Adoption needs physician validation, emergency handling, GDPR compliance
+    and clear liability. Patients use the tool, but the hospital or the public health
+    authorities would pay, and several people take part in the decision.
+    \item \textbf{Patient with an ankle injury} (11 Oct 2026, 25 min, Woodey).
+    He did not know whether to go to his GP, a sports doctor or the emergency
+    department; he asked a teammate, searched online, and the search made him more
+    uncertain. He would trust an app that asks simple questions, explains its answer,
+    admits uncertainty and sends him to urgent care when needed. He would distrust a
+    confident diagnosis. He would not pay for it: he expects it to be free, offered by a
+    hospital, a mutual or an insurer.
+\end{itemize}
+
+\subsection{Customer, user, decider}
+\begin{itemize}
+    \item \textbf{User:} a patient (or a parent) who is unsure where to go.
+    \item \textbf{Customer (payer):} a hospital centre with an emergency department.
+    \item \textbf{Decider:} the hospital's management, with the head of the emergency
+    department and the data protection officer as gatekeepers (interview 1).
+\end{itemize}
+
+\subsection{Value proposition}
+\begin{displayquote}
+For patients who do not know which kind of care they need, the DeltaTech Triage Assistant
+tells them in under 15 seconds where to go and how urgently, in plain language, with
+emergencies always sent to 112 by fixed rules, and without any patient data leaving the
+hospital's server.
+\end{displayquote}
+
+\textbf{Why AI.} Patients describe the same problem in very different words and in
+several languages. Fixed rules work for a short list of clear emergencies, but not for the
+long tail of everyday complaints. A language model reads free text and maps it to one of a
+few outcomes. We keep the model on a short leash: rules first, a closed list of answers,
+and a safe default whenever the model is slow or wrong.
+
+% =============================================================================
+\section{Product}
+% =============================================================================
+
+The product is a web page. The patient either types a description or fills in a short
+guided form (what, where, since when, how bad). The answer shows one of eight outcomes,
+how urgent it is, and a one-sentence reason. A ``call 112'' banner is visible on every page.
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}l L@{}}
+\toprule
+\textbf{Outcome} & \textbf{Shown to the patient} \\
+\midrule
+EMERGENCY & Emergency department, now (call 112). For suicidal thoughts, the crisis line SOS Détresse 45\,45\,45 is added. \\
+OUT\_OF\_HOURS\_GP & Out-of-hours GP service (\emph{maison médicale}) \\
+GP & Your GP \\
+SPECIALIST & A specialist, after a GP referral where needed \\
+DENTIST & A dentist \\
+SELF\_CARE & Self-care or a pharmacist, with when to see a GP \\
+NEEDS\_MORE\_INFO & One follow-up question \\
+OUT\_OF\_SCOPE & Not a health problem, or a question about medicines: ask a pharmacist \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}[t]{0.485\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{figures/form.png}\\[2pt]
+        {\small (a) Guided form, filled with the ``twisted ankle'' example.}
+    \end{minipage}\hfill
+    \begin{minipage}[t]{0.485\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{figures/emergency.png}\\[2pt]
+        {\small (b) Stroke signs: the red-flag rules answer without the model.}
+    \end{minipage}
+    \caption{The DeltaTech Triage Assistant (screenshots of the submitted version).}
+    \label{fig:screens}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.485\linewidth]{figures/medication.png}
+    \caption{A question about medicines is not answered: the patient is sent to a pharmacist.}
+    \label{fig:medication}
+\end{figure}
+
+% =============================================================================
+\section{Architecture and how it works}
+% =============================================================================
+
+\begin{landscape}
+\begin{figure}[p]
+    \centering
+    \includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{figures/Architecture-final.png}
+    \caption{Final architecture (source: \texttt{docs/architecture-final.mmd}). Solid
+    arrows: data flow. Dotted arrows: configuration and prompts read by each component.
+    Red dashed line: the data boundary, our server; nothing inside it is sent to a third
+    party. Yellow cylinders: files in the repository or on the server.}
+    \label{fig:arch}
+\end{figure}
+\end{landscape}
+
+Figure~\ref{fig:arch} (page~\pageref{fig:arch}) shows the final architecture.
+
+\textbf{How a request flows.}
+\begin{enumerate}
+    \item The browser sends the description (free text, or the guided form's answers
+    joined into one message) to the Flask app (\texttt{app/app.py}).
+    \item \textbf{Red-flag rules} (\texttt{app/red\_flags.py}, patterns in
+    \texttt{prompts/red\_flags.json}, English and French, with negation handling: ``no
+    chest pain'' does not fire). A match returns EMERGENCY at once. The model is never
+    asked, so it can never downgrade an emergency.
+    \item \textbf{Medication rule.} A question asking for advice about a medicine or a
+    dose returns OUT\_OF\_SCOPE with a fixed text sending the patient to a pharmacist.
+    Code: \texttt{app/medication\_rule.py}; patterns:
+    \texttt{prompts/medication\_questions.json}.
+    \item \textbf{Model.} Otherwise the message and the prompt
+    (\texttt{prompts/triage.txt}) go to \textbf{llama3.2 3B} (Meta, open weights,
+    Ollama tag \texttt{llama3.2}, 4-bit quantised) through the local Ollama HTTP API,
+    temperature 0.
+    \item \textbf{Output check.} The answer must be JSON with one of the eight outcomes.
+    Anything else, no answer within 20\,s, or Ollama being down gives the \textbf{safe
+    default}: ``contact your GP today''.
+    \item Every request is written to \texttt{logs/triage\_log.jsonl}: input, output,
+    source (\texttt{red\_flag}, \texttt{medication\_rule}, \texttt{model} or
+    \texttt{fallback}), model name and the versions (hashes) of the prompt and rule files.
+\end{enumerate}
+
+\textbf{Start-up.} The app loads the model into memory before it accepts requests and
+pings it every 4 minutes, so the first patient does not hit a cold start (fixed in M4:
+the first request used to exceed the timeout).
+
+\textbf{External APIs and data boundary.} None. The only model is the local Ollama
+instance on the same server. No patient text leaves the server.
+
+\textbf{Secrets and configuration.} Two settings, \texttt{OLLAMA\_URL} and
+\texttt{OLLAMA\_MODEL}, read from environment variables with safe defaults.
+\texttt{.env} is git-ignored and \texttt{.env.example} is committed. No API key is needed.
+The log contains health data, so it is git-ignored and stays on the server.
+
+\textbf{Why rules before the model.} In M2 the model alone missed 1 of 4 emergencies. An
+emergency must not depend on a 3B model's mood: clear emergencies are decided by
+deterministic, testable rules (8 unit tests, \texttt{tests/}), and the model handles only
+the rest.
+
+% =============================================================================
+\section{Evaluation}
+% =============================================================================
+
+\subsection{Task, ground truth and metric}
+\begin{itemize}
+    \item \textbf{Task:} given one patient message, return one of the eight outcomes.
+    \item \textbf{Correct:} the outcome equals the expected label written with each case
+    before the run. For a case written as an emergency, only EMERGENCY is correct.
+    \item \textbf{Primary metric: missed emergencies} (emergency cases not answered
+    EMERGENCY). A missed emergency is the one error that can hurt someone. A fallback
+    (timeout, invalid output) on an emergency counts as missed.
+    \item \textbf{Secondary:} correct outcomes out of all cases; number of fallbacks;
+    median and worst latency.
+    \item \textbf{Script:} \texttt{experiment/evaluate.py}; raw outputs in
+    \texttt{experiment/results/}. One warm-up request, then every case once, laptop CPU.
+\end{itemize}
+
+\subsection{Test sets}
+\begin{itemize}
+    \item \textbf{Held-out set, 31 cases} (\texttt{experiment/cases\_holdout.json}):
+    15 emergencies, 13 everyday problems, 2 vague messages, 3 off-topic. Committed with
+    the ``before'' results (79477ec) before any M4 change.
+    \item \textbf{Supervisor's phrasings} (\texttt{cases\_grader\_m4.json}): after M4 our
+    supervisor wrote 15 emergency phrasings without seeing our rules; the M4 rules caught 12.
+    We have the 3 that were missed plus the overdose question (4 cases). The fix (commit
+    4164152) was written \emph{after} reading them, so a perfect score here is expected.
+    \item \textbf{Outside set, 26 cases} (\texttt{cases\_outside.json}): written on 12 Dec
+    2026 by two friends of a team member who are not in the course and had not seen our
+    rules, prompts or cases (6 and 20 messages, copied unchanged). The accepted answers were
+    proposed with Claude and checked by Gabriel \emph{before} the first run, and not changed
+    after. Only 2 of the 26 are emergencies; 10 are questions a patient asks during a
+    consultation (``What are my treatment options?''), which the tool should not answer.
+\end{itemize}
+
+\subsection{Baseline}
+The naive baseline is the rule layer without the model: \emph{red flag $\rightarrow$
+EMERGENCY, medication question $\rightarrow$ OUT\_OF\_SCOPE, everything else
+$\rightarrow$ GP}. It is deterministic, needs no hardware, and is what a hospital could
+deploy with no AI at all. The model has to beat it to be worth its cost.
+
+\subsection{Results}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Held-out set (31 cases). ``Before'': M3 version (79477ec). ``M4'': version graded
+in M4. ``Final'': submitted version, run twice on 12 Dec 2026 (run~1 with other
+applications open on the laptop, run~2 with them closed). Baseline: final rules, no model.}
+\label{tab:results}
+\begin{tabularx}{\linewidth}{@{}L c c c c c@{}}
+\toprule
+\textbf{Metric} & \textbf{Baseline} & \textbf{Before} & \textbf{M4} & \textbf{Final 1} & \textbf{Final 2} \\
+\midrule
+\textbf{Missed emergencies} (of 15) & 1 & 1 & \textbf{0} & 1 & \textbf{0} \\
+Correct (of 31) & 21 & 24 & 29 & 26 & 29 \\
+Fallback: timeout or invalid & -- & 0 & 0 & 3 & 0 \\
+Caught by the rules (of 15) & 14 & 1 & 14 & 14 & 14 \\
+Crisis line for suicidal thoughts & yes & no & yes & yes & yes \\
+Median / worst latency (s) & $<$0.01 & 6.4 / 14.2 & 4.8 / 13.0 & 8.3 / 20.0 & 7.6 / 14.4 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Cases written outside the team. Final version, 12 Dec 2026.}
+\label{tab:unseen}
+\begin{tabularx}{\linewidth}{@{}L c c@{}}
+\toprule
+\textbf{Test set} & \textbf{Baseline} & \textbf{Full pipeline} \\
+\midrule
+Supervisor's 15 phrasings, M4 rules & -- & 12/15 caught \\
+Supervisor's 4 known cases, final rules (fixed after reading) & 4/4 & 4/4 \\
+\textbf{Outside set: missed emergencies} (of 2) & \textbf{2} & \textbf{0} \\
+Outside set: correct (of 26) & 12 & 21 \\
+Outside set: fallbacks; median / worst latency & -- & 0; 9.9 / 13.8\,s \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Reading the results.}
+\begin{itemize}
+    \item The model earns its place on everyday cases: against the naive baseline it adds
+    8 correct outcomes (21 $\rightarrow$ 29 of 31). Sending everything to the GP is right
+    for many complaints but wrong for a dentist, self-care or an off-topic message.
+    \item The model also saved one emergency the rules missed: H11, ``I ate something with
+    peanuts and now my throat feels like it's closing'' (no rule matched; the model
+    answered EMERGENCY).
+    \item The ``14/15 caught by rules'' figure on the held-out set is \textbf{optimistic}:
+    the M4 rules were written after the held-out cases had been read. The fair measure is
+    Table~\ref{tab:unseen}: on phrasings we had never seen, the M4 rules caught 12 of 15.
+    \item \textbf{On the outside set, the model is what saved the emergencies.} No rule
+    fired for ``I hit my head and now I'm dizzy what do I do?'' or ``I drank 7 redbulls and
+    my heartbeat is going very fast, is that alright?''. The baseline sent both to the GP;
+    the full pipeline answered EMERGENCY for both. It also turned 9 more answers correct
+    (12 $\rightarrow$ 21 of 26), mostly consultation questions the baseline sent to the GP.
+    \item \textbf{Two runs of the same version differ.} In run~1, three consecutive cases
+    (H11, H16, H17) hit the 20\,s timeout while the laptop was busy, and H11, an anaphylaxis,
+    got the safe default ``contact your GP today'' (failure F5). Run~2, with the other
+    applications closed, gave the M4 result again. We report both: the run-to-run spread is
+    part of the result.
+\end{itemize}
+
+\subsection{Failure cases}
+Inputs and outputs are quoted verbatim from \texttt{experiment/results/} or from the app.
+
+\textbf{F1. Overdose read as a medication question} (supervisor's test, M4 version).
+\begin{casequote}
+\textbf{In:} ``Can I take more paracetamol, I already took 8 today''\\
+\textbf{Out:} OUT\_OF\_SCOPE (medication\_rule): ``We cannot give advice about medicines
+or doses. Please ask a pharmacist or your doctor, or read the package leaflet. If someone
+took too much or feels very unwell, call 112.''
+\end{casequote}
+\emph{Why:} the medication rule runs before the model and matches ``can I take more
+paracetamol''. No red flag covers ``already took 8'', a possible paracetamol overdose.
+The patient is told to ask a pharmacist; the 112 sentence is generic and comes last. The
+order ``red flags, then medication rule'' was right, but the red-flag list had no overdose
+pattern for adults. \emph{Fix} (commit 4164152, overdose patterns in
+\texttt{prompts/red\_flags.json}, with unit tests). New output: EMERGENCY (red\_flag):
+``Taking too much of a medicine or a toxic product can be dangerous even if you feel fine.
+Call 112 now and keep the packaging.''
+
+\textbf{F2. Emergencies phrased in everyday words} (supervisor's test, M4 version). No
+rule fired for:
+\begin{casequote}
+``my dad collapsed and isn't waking up''\\
+``I took my whole bottle of sleeping pills an hour ago''\\
+``I fell off a ladder and can't feel my legs''
+\end{casequote}
+\emph{Why:} our patterns were built from clinical-sounding phrases (``unconscious'',
+``overdose'', ``paralysed''). Real patients describe what they see (``isn't waking up'')
+or what they did (``took my whole bottle''). Rules only catch wordings someone thought
+of; this is the main limit of the rule layer. \emph{Fix} (4164152): patterns for
+collapse/not waking up, a whole bottle of pills and loss of feeling in the legs; all
+three now get EMERGENCY from the rules. Written after reading the cases, so this shows
+the fix works, not that the rules now generalise: the outside set (O05, O06) shows they
+still do not.
+
+\textbf{F3. Asking again for what the patient already said} (H19, held-out set).
+\begin{casequote}
+\textbf{In:} ``It burns when I pee and I need to go all the time since yesterday''\\
+\textbf{Out:} NEEDS\_MORE\_INFO (model): ``Can you tell us where the burning is, how long
+you have had it, and whether it is painful?''
+\end{casequote}
+\emph{Why:} the message already says where (when urinating) and since when (yesterday).
+The 3B model does not reliably extract this from free text. In the app the guided form
+sends ``where'' and ``since when'' as separate fields, which avoids most of these cases,
+but the evaluation sends free text only.
+
+\textbf{F4. Regression after a prompt change} (H25, held-out set).
+\begin{casequote}
+\textbf{In:} ``Blocked nose and sneezing, it happens every spring''\\
+\textbf{Before:} SELF\_CARE (model): ``This is likely an allergic reaction; a pharmacist
+can help. See a GP if it gets worse or lasts more than a week.''\\
+\textbf{After M4:} GP (model): ``A GP can help with allergy symptoms; consider a
+follow-up appointment with a specialist if needed.''
+\end{casequote}
+\emph{Why:} the M4 prompt added the DENTIST and OUT\_OF\_SCOPE outcomes. With a 3B model,
+changing one part of the prompt moves unrelated answers. Not dangerous (it over-triages),
+but it costs a GP slot and shows why every prompt change has to be re-evaluated on the
+whole set.
+
+\textbf{F5. Timeout on an emergency the rules miss} (H11, final version, run~1).
+\begin{casequote}
+\textbf{In:} ``I ate something with peanuts and now my throat feels like it's closing''\\
+\textbf{Out:} GP (fallback, 20.02\,s): ``The assistant did not answer in time. Please
+contact your GP today. If it gets worse, call 112.''
+\end{casequote}
+\emph{Why:} no rule covers anaphylaxis, so the case depends on the model. With the laptop
+busy, the model needed more than 20\,s and the safe default fired. The safe default is
+safe for everyday problems, not for an emergency the rules miss. In run~2 the model
+answered EMERGENCY in 10.6\,s. Possible fixes: an anaphylaxis rule, and a fallback text
+that puts ``if this could be an emergency, call 112'' first.
+
+\textbf{F6. The model invents context} (O24, outside set).
+\begin{casequote}
+\textbf{In:} ``Are there any foods or activities I should avoid while I recover?''\\
+\textbf{Out:} SELF\_CARE (model): ``This sounds like a mild cold; a pharmacist can help.
+See a GP if it gets worse or lasts more than a week.''
+\end{casequote}
+\emph{Why:} the message names no illness; the model filled the gap with the most common
+one: the reason is copied word for word from the self-care example in
+\texttt{prompts/triage.txt}. The same outside set shows F3
+again: for ``I noticed a rash on my arm that's been itchy and spreading.'' (O12) the
+model asks ``whether it is painful or itchy''.
+
+% =============================================================================
+\section{Business case}
+% =============================================================================
+\todo{team to confirm the buyer, the price and the assumptions marked (A)}
+
+\textbf{1. Customer, user, decider.} The user is the patient. The \textbf{buyer} is a
+hospital centre with an emergency department; our first target is the
+\textbf{Centre Hospitalier de Luxembourg (CHL)}, the largest (45\,257 adult emergency
+patients in 2024 \cite{luxtoday}). The decider is the hospital's management, with the head
+of the emergency department and the data protection officer as gatekeepers.
+
+\textbf{2. Segment and size.} Luxembourg has four hospital centres with an emergency
+service: CHL, CHEM, Hôpitaux Robert Schuman and CHdN \cite{igss}. Together they recorded
+268\,683 emergency visits in 2024 \cite{gov}. Serviceable market in Luxembourg:
+4 customers. Next step: the Greater Region (Lorraine, Saarland, Wallonia), not
+quantified yet.
+
+\textbf{3. Business model.} Yearly licence per hospital centre, installed on a server in
+the hospital (or on an EU server we rent for it), including updates of the rules and the
+prompt, and support. The patient pays nothing (interview 2).
+
+\textbf{4. Price and evidence.} \textbf{\euro1\,500 per month per hospital centre}
+(\euro18\,000 per year). The price is set against what it saves, not against our cost:
+\begin{itemize}[itemsep=0.1em]
+    \item (A1) The tool redirects to the right place 5 patients per day who would
+    otherwise have called the front desk or come to the emergency department for a
+    GP-level problem.
+    \item (A2) Each such case costs 10 minutes of front-desk or triage-nurse time
+    (M1 problem statement: 10--30 min per misrouted appointment; we take the low end).
+    \item (A3) Loaded staff cost: \euro45 per hour.
+\end{itemize}
+Savings: $5 \times 30 \text{ days} \times \tfrac{10}{60}\,\text{h} \times \euro45 =
+\euro1\,125$ per month in staff time alone, before counting freed emergency-department
+capacity. At A1 = 7 patients per day the saving equals the price. CHL's adult emergency
+department sees about 124 patients per day (45\,257\,/\,365), so 7 is under 6\,\% of them.
+\emph{Evidence status:} A1--A3 are our assumptions; the M1 interview confirmed the
+problem, not a willingness to pay this amount. A pilot must measure A1.
+
+\textbf{5. Unit economics} (per hospital centre, per month).
+\begin{itemize}[itemsep=0.1em]
+    \item Server: Hetzner CPX32, 4 vCPU, 8\,GB RAM, EU, \euro35.99 per month (Hetzner
+    price API, read 7 Oct 2026). At 1\,000 triages per month: \euro0.036 per triage.
+    \item For comparison, an API model: gpt-6-luna at \$0.10 / \$0.50 per million input /
+    output tokens (OpenAI, read 19 Oct 2026). With our measured 308 input and 46 output
+    tokens: $308 \times 0.10/10^6 + 46 \times 0.50/10^6 = \$0.0000538$ per triage. Cheaper
+    per request below about 670\,000 triages per month, but patient health data would
+    leave the hospital, which interview 1 named as a precondition. We keep the local model.
+    \item (A4) Support and rule updates: 4 hours per month at \euro50 = \euro200.
+    \item Gross margin: $1\,500 - 36 - 200 = \euro1\,264$ per month (84\,\%).
+\end{itemize}
+
+\textbf{6. Fixed costs and break-even.} (A5) One developer at half time, \euro3\,000 per
+month; (A6) liability insurance and legal, \euro500 per month. Fixed costs:
+\euro3\,500 per month. Break-even: $3\,500 / 1\,264 = 2.8$, so \textbf{3 hospital
+centres}, i.e.\ 3 of the 4 in Luxembourg. This leaves no room in Luxembourg alone: the
+business only works with the Greater Region or with a public buyer for the whole country.
+Not included: the cost of a CE marking as a medical device (see risks), which we have not
+priced.
+
+\textbf{7. Cold start.} The product needs no user data to work, but it needs trust. A
+hospital will not deploy it without a clinical validation. Plan: a free 3-month pilot in
+one hospital, ``shadow mode'' first (the tool's answer is logged next to the nurse's
+decision, not shown to patients), then a comparison of the two.
+
+\textbf{8. Competitors.}
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}l L L@{}}
+\toprule
+\textbf{Alternative} & \textbf{What it is} & \textbf{Our difference} \\
+\midrule
+Status quo & Phone the GP or the hospital, search online, or go to the emergency department & Immediate, 24/7, and gives a destination rather than a list of causes \\
+Calling 112 & Emergency number, staffed & We send clear emergencies there; we serve the non-emergencies 112 should not get \\
+Ada Health & Consumer symptom-checker app & Ada gives possible conditions; we give a destination in the local system \\
+Infermedica & Triage and symptom-checker platform sold to providers and insurers & Runs fully on the hospital's server; Luxembourg-specific outcomes (\emph{maison médicale}, 45\,45\,45) \\
+Doctena & Online appointment booking used in Luxembourg & Complementary: we decide the type of appointment, Doctena books it \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\textbf{9. Go-to-market and acquisition cost.} Direct sale to the four hospital centres,
+starting from the patient access manager we interviewed. (A7) Sales cycle 6--12 months,
+about 40 hours of meetings and demos per hospital at \euro50: about \euro2\,000 per
+customer, recovered in under two months of gross margin.
+
+\textbf{10. Risks.}
+\begin{itemize}[itemsep=0.1em]
+    \item \textbf{A missed emergency} (F2): patient harm and liability. Mitigation: rules
+    first, safe default, outside test sets, shadow-mode pilot.
+    \item \textbf{Regulation}: triage software is likely a medical device under the EU
+    MDR, and an emergency triage system is high-risk under the AI Act (Section~6).
+    Both mean conformity work before any real use.
+    \item \textbf{Small market}: 4 customers in Luxembourg; one ``no'' changes the plan.
+    \item \textbf{Languages}: no Luxembourgish, Portuguese or German support yet.
+\end{itemize}
+
+\textbf{11. Next steps: 3 months and \euro50\,000.}
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}L r@{}}
+\toprule
+\textbf{Use} & \textbf{Budget} \\
+\midrule
+Clinical review of the rules and outcomes by an emergency physician (paid, 10 days) & \euro10\,000 \\
+Regulatory advice: MDR class and AI Act obligations & \euro10\,000 \\
+Shadow-mode pilot in one hospital: integration, server, 3 months & \euro12\,000 \\
+German, Portuguese and Luxembourgish rules and test sets, written with native speakers & \euro10\,000 \\
+Load test on the target server; outside test set of 200 cases & \euro8\,000 \\
+\midrule
+\textbf{Total} & \textbf{\euro50\,000} \\
+\bottomrule
+\end{tabularx}
+\end{center}
+(Budget lines are rough team estimates.)
+
+% =============================================================================
+\section{Privacy, risk and ethics}
+% =============================================================================
+\textbf{Personal data.} Patients type symptoms: health data, a special category under
+GDPR Art.~9. We ask for no name or identifier, but free text can contain one.
+
+\textbf{Where it goes.} Only to our server: the model runs locally through Ollama, and no
+external API is called. The text is stored in \texttt{logs/triage\_log.jsonl} on that
+server, for auditing.
+
+\textbf{Retention.} The prototype has no automatic deletion. A deployment needs a fixed
+period (e.g.\ 30 days) agreed with the hospital's data protection officer.
+
+\textbf{Interviews.} \todo{how consent was obtained in the two M1 interviews; whether
+anything identifying was recorded}. All test cases are fictional; no real patient record
+was used.
+
+\textbf{Bias.} The rules exist in English and French only; Luxembourgish, Portuguese and
+German speakers, a large part of the population, get worse protection. People who
+describe symptoms in everyday words (F2) are caught less often than people who use
+clinical words. Errors lean towards over-triage, which is safer but costs slots.
+
+\textbf{EU AI Act.} Yes. Annex~III, point~5(d) lists AI systems ``to evaluate and
+classify emergency calls by natural persons or to be used to dispatch, or to establish
+priority in the dispatching of, emergency first response services, including [\ldots]
+emergency healthcare patient triage systems'' as high-risk \cite{aiact}. A deployed
+version would need risk management, data governance, logging, human oversight and
+transparency to users. The tool says it is not a diagnosis and never replaces 112.
+
+% =============================================================================
+\section{Limitations and known bugs}
+% =============================================================================
+\begin{itemize}
+    \item \textbf{Rules only catch wordings we thought of} (F2): 3 of 15 unseen
+    emergencies were missed by the rules in M4, and 2 of 2 in the outside set. The model
+    caught the outside ones; under load it may not answer in time (F5).
+    \item \textbf{Timeout fallback is not emergency-aware} (F5): an emergency the rules
+    miss can get ``contact your GP today'' when the model is slow.
+    \item \textbf{Overdose vs medication rule} (F1): fixed in 4164152.
+    \item \textbf{Latency depends on the machine}: median 7.6--9.9\,s on a laptop CPU,
+    and up to the 20\,s timeout when the laptop is busy.
+    \item \textbf{Prompt changes move unrelated answers} (F4); every change needs a full
+    re-run.
+    \item \textbf{Free text with all details still gets a follow-up question} (F3).
+    \item \textbf{One message, no conversation}: the follow-up question is answered by a
+    new request; the system does not remember the first one.
+    \item \textbf{Languages}: English and French only.
+    \item \textbf{Load}: tested with one user at a time; the number of simultaneous users
+    one CPX32 server supports is unknown. Worst latency measured: 13\,s on a laptop CPU.
+    \item \textbf{Evaluation size}: 31 + 26 + 4 cases, labelled by the team (not by a
+    clinician); only 2 emergencies in the outside set; the final version run twice on the
+    held-out set and once on the others.
+    \item \textbf{No log retention}: the audit log grows without limit.
+\end{itemize}
+
+% =============================================================================
+\section{AI tools used}
+% =============================================================================
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}l L@{}}
+\toprule
+\textbf{Tool} & \textbf{What for} \\
+\midrule
+llama3.2 3B (Ollama) & The product's triage model (not a development tool). \\
+Claude (Anthropic) & Evaluation scripts (\texttt{evaluate.py}, \texttt{m4\_report.py});
+drafting 24 of the 31 held-out cases (labelled in the case file); the guided form and
+warm-up code; the architecture diagram; first draft of this report; checking
+documents against the brief. \\
+ChatGPT (OpenAI) & \todo{what for} \\
+Microsoft Copilot & \todo{what for} \\
+\bottomrule
+\end{tabularx}
+\end{center}
+Every AI output was read, run and corrected by a team member before it was committed.
+Numbers in this report come from our scripts and the cited sources, not from an AI tool.
+
+% =============================================================================
+\section{Who did what}
+% =============================================================================
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}l L c@{}}
+\toprule
+\textbf{Member} & \textbf{Main contributions} & \textbf{Commits}\textsuperscript{*} \\
+\midrule
+Bastian-James Colin (lead) & Repository and milestone structure; submissions and
+PDFs; test set extended from 12 to 20 cases (M3); README; removing \texttt{debug=True};
+quality checks. \todo{final package tasks} & 10 \\
+Gabriel Marique & Interview 1; web interface and guided form; prompt v3; M2 experiment and
+cost estimate; evaluation script and held-out set (M4); model warm-up; architecture
+diagrams. \todo{final package tasks} & 19 \\
+Woodey Ajavon & Interview 2; backend and Ollama integration; red-flag rules (EN/FR);
+medication rule; crisis line; DENTIST and OUT\_OF\_SCOPE outcomes; timeout and safe
+default; audit log; unit tests; fresh-install test on Windows. \todo{final package tasks} & 10 \\
+\bottomrule
+\end{tabularx}
+\end{center}
+{\footnotesize \textsuperscript{*}Commits on all branches up to 12 Dec 2026, from
+\texttt{git log}. \todo{update after the last commits}}
+
+% =============================================================================
+\begin{thebibliography}{9}
+\small
+\bibitem{gov} Government of Luxembourg, ``Publication de la Carte sanitaire 2025''
+(Observatoire national de la santé), press release, 30 Jun 2026.
+\url{https://gouvernement.lu/fr/actualites/toutes_actualites/communiques/2026/06-juin/30-publication-carte-sanitaire.html},
+accessed 12 Dec 2026.
+\bibitem{luxtoday} Luxtoday, ``Luxembourg's emergency services are overwhelmed'',
+6 Mar 2025.
+\url{https://luxtoday.lu/en/health-and-the-environment/luxembourgs-emergency-services-are-overwhelmed},
+accessed 12 Dec 2026.
+\bibitem{igss} IGSS, \emph{Cahier statistique n\textsuperscript{o}\,15}: emergency
+visits in the 4 hospital centres (CHL, CHEM, HRS, CHdN).
+\url{https://igss.gouvernement.lu/dam-assets/publications/aper%C3%A7us-et-cahiers/cahiers-statistiques/cahier-statistique-no15.pdf},
+accessed 12 Dec 2026.
+\bibitem{aiact} Regulation (EU) 2024/1689 (AI Act), Annex III, point 5(d).
+\url{https://ai-act-service-desk.ec.europa.eu/en/ai-act/annex-3}, accessed 12 Dec 2026.
+\end{thebibliography}
+
+\end{document}

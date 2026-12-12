@@ -230,3 +230,16 @@ Approach unchanged: local llama3.2 3B via Ollama, no per-request cost, Hetzner C
 ### 8. Submission
 - Repository: https://github.com/Colin-Bastian-James/Digital_Transformation_DeltaTech_Project
 - Tagged commit: https://github.com/Colin-Bastian-James/Digital_Transformation_DeltaTech_Project/tree/m4
+
+## 2026-12-13 — Final package
+
+### Changes since M4 (from the M4 feedback)
+| # | Feedback point | Change | Commit | Who |
+|---|---|---|---|---|
+| 1 | Truly unseen test | 26 messages written by two people outside the team, labels set before the first run (`experiment/cases_outside.json`) | see git log | Gabriel |
+| 2 | Overdose sent to the pharmacist | Overdose red flags before the medication rule, plus collapse and spinal-injury phrasings, with tests | 4164152 | Woodey |
+| 3 | Naive baseline | `evaluate.py --baseline` (rules, otherwise GP) | see git log | Gabriel |
+| 4 | Concrete buyer, justified price | Business case in the final report, section 5 | see git log | Team |
+
+### Results
+See `experiment/RESULTS.md`, "Final package". Held-out set: 0/15 missed emergencies and 29/31 correct in run 2; 1/15 and 26/31 with 3 timeouts in run 1 (laptop busy). Outside set: 0/2 missed and 21/26 correct, against 2/2 missed and 12/26 for the baseline.

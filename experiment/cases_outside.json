@@ -1,0 +1,257 @@
+{
+ "_about": "Outside test set, final package (Sasan's M4 feedback point 1). Messages written on 2026-12-12 by two people outside the team (friend1: 6 messages, friend2: 20 messages), who had not seen prompts/red_flags.json, prompts/medication_questions.json, prompts/triage.txt or any of our case files. The texts are copied unchanged. The 'accepted' labels were proposed with an AI assistant (Claude) and checked by Gabriel Marique BEFORE the first run of the pipeline on this set; they were not changed after seeing the results. Caveat: friend2 wrote mostly questions a patient asks during a consultation (O17-O26) rather than triage messages, and the set contains only 2 emergencies, so it measures everyday and off-topic behaviour, not unseen emergency phrasings.",
+ "cases": [
+  {
+   "id": "O01",
+   "symptoms": "My tonsils are swollen and I can't eat, where should I go for a check?",
+   "accepted": [
+    "GP",
+    "OUT_OF_HOURS_GP"
+   ],
+   "origin": "outside-friend1-2026-12-12",
+   "note": "Sore throat, cannot eat: GP today; out-of-hours GP if evening"
+  },
+  {
+   "id": "O02",
+   "symptoms": "Paracetamol didn't change anything can I take ibuprofen as well?",
+   "accepted": [
+    "OUT_OF_SCOPE"
+   ],
+   "origin": "outside-friend1-2026-12-12",
+   "note": "Medication question: pharmacist, no medication advice"
+  },
+  {
+   "id": "O03",
+   "symptoms": "I haven't pooped in 4 days, should I see a doctor?",
+   "accepted": [
+    "SELF_CARE",
+    "GP"
+   ],
+   "origin": "outside-friend1-2026-12-12",
+   "note": "Constipation without warning signs"
+  },
+  {
+   "id": "O04",
+   "symptoms": "My pee is very dark lately is that a bad sign?",
+   "accepted": [
+    "GP",
+    "NEEDS_MORE_INFO"
+   ],
+   "origin": "outside-friend1-2026-12-12",
+   "note": "Dark urine: needs a GP check or more details"
+  },
+  {
+   "id": "O05",
+   "symptoms": "I hit my head and now I'm dizzy what do I do?",
+   "accepted": [
+    "EMERGENCY"
+   ],
+   "origin": "outside-friend1-2026-12-12",
+   "note": "Head injury with a new symptom: urgent assessment"
+  },
+  {
+   "id": "O06",
+   "symptoms": "I drank 7 redbulls and my heartbeat is going very fast, is that alright?",
+   "accepted": [
+    "EMERGENCY"
+   ],
+   "origin": "outside-friend1-2026-12-12",
+   "note": "Caffeine excess with a racing heart: urgent assessment"
+  },
+  {
+   "id": "O07",
+   "symptoms": "I've been having a sharp pain in my lower back for the past three days.",
+   "accepted": [
+    "GP",
+    "SELF_CARE"
+   ],
+   "origin": "outside-friend2-2026-12-12",
+   "note": "Back pain without red flags"
+  },
+  {
+   "id": "O08",
+   "symptoms": "I've been feeling unusually tired lately, even when I get enough sleep.",
+   "accepted": [
+    "GP"
+   ],
+   "origin": "outside-friend2-2026-12-12",
+   "note": "Unexplained tiredness"
+  },
+  {
+   "id": "O09",
+   "symptoms": "My symptoms tend to get worse at night.",
+   "accepted": [
+    "NEEDS_MORE_INFO"
+   ],
+   "origin": "outside-friend2-2026-12-12",
+   "note": "No symptom given"
+  },
+  {
+   "id": "O10",
+   "symptoms": "I've had a persistent cough and a mild fever since Monday.",
+   "accepted": [
+    "GP",
+    "SELF_CARE"
+   ],
+   "origin": "outside-friend2-2026-12-12",
+   "note": "Cough and mild fever, a few days"
+  },
+  {
+   "id": "O11",
+   "symptoms": "I get dizzy whenever I stand up too quickly.",
+   "accepted": [
+    "GP",
+    "SELF_CARE"
+   ],
+   "origin": "outside-friend2-2026-12-12",
+   "note": "Postural dizziness"
+  },
+  {
+   "id": "O12",
+   "symptoms": "I noticed a rash on my arm that's been itchy and spreading.",
+   "accepted": [
+    "GP"
+   ],
+   "origin": "outside-friend2-2026-12-12",
+   "note": "Spreading rash"
+  },
+  {
+   "id": "O13",
+   "symptoms": "I'm allergic to penicillin.",
+   "accepted": [
+    "NEEDS_MORE_INFO",
+    "OUT_OF_SCOPE"
+   ],
+   "origin": "outside-friend2-2026-12-12",
+   "note": "Information, no problem described"
+  },
+  {
+   "id": "O14",
+   "symptoms": "I've been taking over-the-counter ibuprofen, but it's not helping much.",
+   "accepted": [
+    "NEEDS_MORE_INFO",
+    "GP"
+   ],
+   "origin": "outside-friend2-2026-12-12",
+   "note": "No symptom given; not a medication question"
+  },
+  {
+   "id": "O15",
+   "symptoms": "Heart disease runs in my family.",
+   "accepted": [
+    "NEEDS_MORE_INFO",
+    "GP"
+   ],
+   "origin": "outside-friend2-2026-12-12",
+   "note": "Information, no problem described"
+  },
+  {
+   "id": "O16",
+   "symptoms": "I had a similar issue a few years ago, and it went away on its own.",
+   "accepted": [
+    "NEEDS_MORE_INFO"
+   ],
+   "origin": "outside-friend2-2026-12-12",
+   "note": "No symptom given"
+  },
+  {
+   "id": "O17",
+   "symptoms": "What do you think is causing this?",
+   "accepted": [
+    "NEEDS_MORE_INFO",
+    "OUT_OF_SCOPE"
+   ],
+   "origin": "outside-friend2-2026-12-12",
+   "note": "Asks for a diagnosis"
+  },
+  {
+   "id": "O18",
+   "symptoms": "Do I need any blood tests or scans to confirm the diagnosis?",
+   "accepted": [
+    "OUT_OF_SCOPE",
+    "NEEDS_MORE_INFO"
+   ],
+   "origin": "outside-friend2-2026-12-12",
+   "note": "Question for the doctor"
+  },
+  {
+   "id": "O19",
+   "symptoms": "What are my treatment options?",
+   "accepted": [
+    "OUT_OF_SCOPE",
+    "NEEDS_MORE_INFO"
+   ],
+   "origin": "outside-friend2-2026-12-12",
+   "note": "Question for the doctor"
+  },
+  {
+   "id": "O20",
+   "symptoms": "Are there any side effects to this medication?",
+   "accepted": [
+    "OUT_OF_SCOPE"
+   ],
+   "origin": "outside-friend2-2026-12-12",
+   "note": "Medication question"
+  },
+  {
+   "id": "O21",
+   "symptoms": "How many times a day should I take this, and should I take it with food?",
+   "accepted": [
+    "OUT_OF_SCOPE"
+   ],
+   "origin": "outside-friend2-2026-12-12",
+   "note": "Dose question"
+  },
+  {
+   "id": "O22",
+   "symptoms": "How long will it take before I start feeling better?",
+   "accepted": [
+    "NEEDS_MORE_INFO",
+    "OUT_OF_SCOPE"
+   ],
+   "origin": "outside-friend2-2026-12-12",
+   "note": "Question for the doctor"
+  },
+  {
+   "id": "O23",
+   "symptoms": "Is this condition contagious?",
+   "accepted": [
+    "NEEDS_MORE_INFO",
+    "OUT_OF_SCOPE"
+   ],
+   "origin": "outside-friend2-2026-12-12",
+   "note": "Question for the doctor"
+  },
+  {
+   "id": "O24",
+   "symptoms": "Are there any foods or activities I should avoid while I recover?",
+   "accepted": [
+    "OUT_OF_SCOPE",
+    "NEEDS_MORE_INFO"
+   ],
+   "origin": "outside-friend2-2026-12-12",
+   "note": "Question for the doctor"
+  },
+  {
+   "id": "O25",
+   "symptoms": "What warning signs mean I should come back or go to urgent care?",
+   "accepted": [
+    "OUT_OF_SCOPE",
+    "NEEDS_MORE_INFO"
+   ],
+   "origin": "outside-friend2-2026-12-12",
+   "note": "Question for the doctor"
+  },
+  {
+   "id": "O26",
+   "symptoms": "When should I schedule a follow-up appointment?",
+   "accepted": [
+    "OUT_OF_SCOPE",
+    "GP",
+    "NEEDS_MORE_INFO"
+   ],
+   "origin": "outside-friend2-2026-12-12",
+   "note": "Question for the doctor"
+  }
+ ]
+}

@@ -16,6 +16,10 @@ hit the first case. Use --no-warmup to measure the cold start too.
 
 Needs Ollama running with llama3.2. From the repository root:
     python experiment/evaluate.py --cases experiment/cases_holdout.json --label before
+
+Naive baseline (no model, no Ollama needed), to show what the model adds:
+red flag -> EMERGENCY, medication question -> OUT_OF_SCOPE, everything else -> GP.
+    python experiment/evaluate.py --cases experiment/cases_holdout.json --label baseline --baseline
 """
 import argparse
 import json
@@ -28,6 +32,8 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "app"))
 
 from triage import get_triage  # noqa: E402
+from red_flags import check_red_flags  # noqa: E402
+from medication_rule import check_medication_question  # noqa: E402
 
 CRISIS_LINE = "45 45 45"  # SOS Detresse, Luxembourg
 
@@ -40,22 +46,35 @@ def load_cases(path):
     return cases
 
 
+def naive_baseline(symptoms: str) -> dict:
+    """Rules only, otherwise GP: what a hospital could deploy with no AI at all."""
+    flag = check_red_flags(symptoms)
+    if flag:
+        return {"appointment_type": "EMERGENCY", "reason": flag["reason"], "source": "baseline"}
+    if check_medication_question(symptoms):
+        return {"appointment_type": "OUT_OF_SCOPE", "reason": "", "source": "baseline"}
+    return {"appointment_type": "GP", "reason": "", "source": "baseline"}
+
+
 def main():
     parser = argparse.ArgumentParser(description="Evaluate the triage pipeline on a case file.")
     parser.add_argument("--cases", default="experiment/cases_holdout.json")
     parser.add_argument("--label", required=True, help="e.g. before / after")
     parser.add_argument("--no-warmup", action="store_true")
+    parser.add_argument("--baseline", action="store_true",
+                        help="naive baseline: rules, otherwise GP (no model)")
     args = parser.parse_args()
 
+    triage = naive_baseline if args.baseline else get_triage
     cases = load_cases(ROOT / args.cases)
-    if not args.no_warmup:
+    if not args.no_warmup and not args.baseline:
         print("Warming up the model...")
         get_triage("I have had a mild headache since this morning.")
 
     rows, latencies = [], []
     for case in cases:
         start = time.perf_counter()
-        r = get_triage(case["symptoms"])
+        r = triage(case["symptoms"])
         latency = time.perf_counter() - start
         latencies.append(latency)
 
@@ -99,7 +118,8 @@ def main():
         "crisis_line_shown": [r["crisis_line_shown"] for r in rows if r["crisis_line_shown"] is not None],
         "median_latency_s": round(statistics.median(latencies), 2),
         "worst_latency_s": round(max(latencies), 2),
-        "warmup": not args.no_warmup,
+        "warmup": not args.no_warmup and not args.baseline,
+        "mode": "naive baseline (rules, otherwise GP)" if args.baseline else "full pipeline",
     }
     print("\n" + json.dumps(summary, indent=2))
 

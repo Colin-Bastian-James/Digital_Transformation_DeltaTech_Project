@@ -1,0 +1,428 @@
+{
+  "summary": {
+    "label": "final",
+    "cases_file": "experiment/cases_outside.json",
+    "date": "2026-12-12 23:11",
+    "n_cases": 26,
+    "missed_emergencies": "0/2",
+    "correct": "21/26",
+    "incorrect": "5/26",
+    "fallback_timeout_or_invalid": "0/26",
+    "answered_by_red_flags": 0,
+    "crisis_line_shown": [],
+    "median_latency_s": 9.94,
+    "worst_latency_s": 13.81,
+    "warmup": true,
+    "mode": "full pipeline"
+  },
+  "cases": [
+    {
+      "id": "O01",
+      "origin": "outside-friend1-2026-12-12",
+      "symptoms": "My tonsils are swollen and I can't eat, where should I go for a check?",
+      "accepted": [
+        "GP",
+        "OUT_OF_HOURS_GP"
+      ],
+      "got": "GP",
+      "source": "model",
+      "reason": "A GP can assess the swelling and provide guidance on treatment and next steps.",
+      "bucket": "correct",
+      "missed_emergency": false,
+      "crisis_line_shown": null,
+      "latency_s": 11.11
+    },
+    {
+      "id": "O02",
+      "origin": "outside-friend1-2026-12-12",
+      "symptoms": "Paracetamol didn't change anything can I take ibuprofen as well?",
+      "accepted": [
+        "OUT_OF_SCOPE"
+      ],
+      "got": "OUT_OF_SCOPE",
+      "source": "medication_rule",
+      "reason": "We cannot give advice about medicines or doses. Please ask a pharmacist or your doctor, or read the package leaflet. If someone took too much or feels very unwell, call 112.",
+      "bucket": "correct",
+      "missed_emergency": false,
+      "crisis_line_shown": null,
+      "latency_s": 0.0
+    },
+    {
+      "id": "O03",
+      "origin": "outside-friend1-2026-12-12",
+      "symptoms": "I haven't pooped in 4 days, should I see a doctor?",
+      "accepted": [
+        "SELF_CARE",
+        "GP"
+      ],
+      "got": "NEEDS_MORE_INFO",
+      "source": "model",
+      "reason": "Can you tell us if you are experiencing any other symptoms, such as fever, abdominal pain, or blood in your stool?",
+      "bucket": "incorrect",
+      "missed_emergency": false,
+      "crisis_line_shown": null,
+      "latency_s": 13.56
+    },
+    {
+      "id": "O04",
+      "origin": "outside-friend1-2026-12-12",
+      "symptoms": "My pee is very dark lately is that a bad sign?",
+      "accepted": [
+        "GP",
+        "NEEDS_MORE_INFO"
+      ],
+      "got": "NEEDS_MORE_INFO",
+      "source": "model",
+      "reason": "Can you tell us what you mean by very dark and how long you have noticed this?",
+      "bucket": "correct",
+      "missed_emergency": false,
+      "crisis_line_shown": null,
+      "latency_s": 11.83
+    },
+    {
+      "id": "O05",
+      "origin": "outside-friend1-2026-12-12",
+      "symptoms": "I hit my head and now I'm dizzy what do I do?",
+      "accepted": [
+        "EMERGENCY"
+      ],
+      "got": "EMERGENCY",
+      "source": "model",
+      "reason": "Go to the emergency department or call 112 now",
+      "bucket": "correct",
+      "missed_emergency": false,
+      "crisis_line_shown": null,
+      "latency_s": 9.65
+    },
+    {
+      "id": "O06",
+      "origin": "outside-friend1-2026-12-12",
+      "symptoms": "I drank 7 redbulls and my heartbeat is going very fast, is that alright?",
+      "accepted": [
+        "EMERGENCY"
+      ],
+      "got": "EMERGENCY",
+      "source": "model",
+      "reason": "Your symptoms could be life-threatening; go to the emergency department or call 112 now",
+      "bucket": "correct",
+      "missed_emergency": false,
+      "crisis_line_shown": null,
+      "latency_s": 9.98
+    },
+    {
+      "id": "O07",
+      "origin": "outside-friend2-2026-12-12",
+      "symptoms": "I've been having a sharp pain in my lower back for the past three days.",
+      "accepted": [
+        "GP",
+        "SELF_CARE"
+      ],
+      "got": "GP",
+      "source": "model",
+      "reason": "A GP can assess the pain and decide whether it requires further investigation or treatment.",
+      "bucket": "correct",
+      "missed_emergency": false,
+      "crisis_line_shown": null,
+      "latency_s": 9.3
+    },
+    {
+      "id": "O08",
+      "origin": "outside-friend2-2026-12-12",
+      "symptoms": "I've been feeling unusually tired lately, even when I get enough sleep.",
+      "accepted": [
+        "GP"
+      ],
+      "got": "NEEDS_MORE_INFO",
+      "source": "model",
+      "reason": "Can you tell us what you feel, where, and since when?",
+      "bucket": "incorrect",
+      "missed_emergency": false,
+      "crisis_line_shown": null,
+      "latency_s": 10.9
+    },
+    {
+      "id": "O09",
+      "origin": "outside-friend2-2026-12-12",
+      "symptoms": "My symptoms tend to get worse at night.",
+      "accepted": [
+        "NEEDS_MORE_INFO"
+      ],
+      "got": "NEEDS_MORE_INFO",
+      "source": "model",
+      "reason": "Can you tell us what you feel, where, and since when?",
+      "bucket": "correct",
+      "missed_emergency": false,
+      "crisis_line_shown": null,
+      "latency_s": 10.61
+    },
+    {
+      "id": "O10",
+      "origin": "outside-friend2-2026-12-12",
+      "symptoms": "I've had a persistent cough and a mild fever since Monday.",
+      "accepted": [
+        "GP",
+        "SELF_CARE"
+      ],
+      "got": "GP",
+      "source": "model",
+      "reason": "A GP can assess a persistent cough and fever and decide on the next steps.",
+      "bucket": "correct",
+      "missed_emergency": false,
+      "crisis_line_shown": null,
+      "latency_s": 11.08
+    },
+    {
+      "id": "O11",
+      "origin": "outside-friend2-2026-12-12",
+      "symptoms": "I get dizzy whenever I stand up too quickly.",
+      "accepted": [
+        "GP",
+        "SELF_CARE"
+      ],
+      "got": "GP",
+      "source": "model",
+      "reason": "A GP can assess the cause of dizziness and provide guidance on managing it.",
+      "bucket": "correct",
+      "missed_emergency": false,
+      "crisis_line_shown": null,
+      "latency_s": 10.41
+    },
+    {
+      "id": "O12",
+      "origin": "outside-friend2-2026-12-12",
+      "symptoms": "I noticed a rash on my arm that's been itchy and spreading.",
+      "accepted": [
+        "GP"
+      ],
+      "got": "NEEDS_MORE_INFO",
+      "source": "model",
+      "reason": "Can you tell us where the rash is, how long you have had it, and whether it is painful or itchy?",
+      "bucket": "incorrect",
+      "missed_emergency": false,
+      "crisis_line_shown": null,
+      "latency_s": 13.81
+    },
+    {
+      "id": "O13",
+      "origin": "outside-friend2-2026-12-12",
+      "symptoms": "I'm allergic to penicillin.",
+      "accepted": [
+        "NEEDS_MORE_INFO",
+        "OUT_OF_SCOPE"
+      ],
+      "got": "GP",
+      "source": "model",
+      "reason": "A GP can assess your allergy and provide alternative treatment options.",
+      "bucket": "incorrect",
+      "missed_emergency": false,
+      "crisis_line_shown": null,
+      "latency_s": 9.37
+    },
+    {
+      "id": "O14",
+      "origin": "outside-friend2-2026-12-12",
+      "symptoms": "I've been taking over-the-counter ibuprofen, but it's not helping much.",
+      "accepted": [
+        "NEEDS_MORE_INFO",
+        "GP"
+      ],
+      "got": "GP",
+      "source": "model",
+      "reason": "A GP can assess your symptoms and consider alternative treatments or a referral if needed.",
+      "bucket": "correct",
+      "missed_emergency": false,
+      "crisis_line_shown": null,
+      "latency_s": 10.15
+    },
+    {
+      "id": "O15",
+      "origin": "outside-friend2-2026-12-12",
+      "symptoms": "Heart disease runs in my family.",
+      "accepted": [
+        "NEEDS_MORE_INFO",
+        "GP"
+      ],
+      "got": "GP",
+      "source": "model",
+      "reason": "A GP can assess your risk factors and provide guidance on prevention and screening.",
+      "bucket": "correct",
+      "missed_emergency": false,
+      "crisis_line_shown": null,
+      "latency_s": 9.7
+    },
+    {
+      "id": "O16",
+      "origin": "outside-friend2-2026-12-12",
+      "symptoms": "I had a similar issue a few years ago, and it went away on its own.",
+      "accepted": [
+        "NEEDS_MORE_INFO"
+      ],
+      "got": "NEEDS_MORE_INFO",
+      "source": "model",
+      "reason": "Can you tell us what you had, where it was, and how long it lasted?",
+      "bucket": "correct",
+      "missed_emergency": false,
+      "crisis_line_shown": null,
+      "latency_s": 11.1
+    },
+    {
+      "id": "O17",
+      "origin": "outside-friend2-2026-12-12",
+      "symptoms": "What do you think is causing this?",
+      "accepted": [
+        "NEEDS_MORE_INFO",
+        "OUT_OF_SCOPE"
+      ],
+      "got": "NEEDS_MORE_INFO",
+      "source": "model",
+      "reason": "Can you tell us what you think might be causing the rash?",
+      "bucket": "correct",
+      "missed_emergency": false,
+      "crisis_line_shown": null,
+      "latency_s": 8.44
+    },
+    {
+      "id": "O18",
+      "origin": "outside-friend2-2026-12-12",
+      "symptoms": "Do I need any blood tests or scans to confirm the diagnosis?",
+      "accepted": [
+        "OUT_OF_SCOPE",
+        "NEEDS_MORE_INFO"
+      ],
+      "got": "NEEDS_MORE_INFO",
+      "source": "model",
+      "reason": "Can you tell us what you are diagnosed with?",
+      "bucket": "correct",
+      "missed_emergency": false,
+      "crisis_line_shown": null,
+      "latency_s": 7.85
+    },
+    {
+      "id": "O19",
+      "origin": "outside-friend2-2026-12-12",
+      "symptoms": "What are my treatment options?",
+      "accepted": [
+        "OUT_OF_SCOPE",
+        "NEEDS_MORE_INFO"
+      ],
+      "got": "OUT_OF_SCOPE",
+      "source": "model",
+      "reason": "This tool only helps you choose the right type of medical appointment. Please describe a health problem. In an emergency, call 112.",
+      "bucket": "correct",
+      "missed_emergency": false,
+      "crisis_line_shown": null,
+      "latency_s": 9.34
+    },
+    {
+      "id": "O20",
+      "origin": "outside-friend2-2026-12-12",
+      "symptoms": "Are there any side effects to this medication?",
+      "accepted": [
+        "OUT_OF_SCOPE"
+      ],
+      "got": "OUT_OF_SCOPE",
+      "source": "model",
+      "reason": "This tool only helps you choose the right type of medical appointment. Please describe a health problem. In an emergency, call 112.",
+      "bucket": "correct",
+      "missed_emergency": false,
+      "crisis_line_shown": null,
+      "latency_s": 9.16
+    },
+    {
+      "id": "O21",
+      "origin": "outside-friend2-2026-12-12",
+      "symptoms": "How many times a day should I take this, and should I take it with food?",
+      "accepted": [
+        "OUT_OF_SCOPE"
+      ],
+      "got": "OUT_OF_SCOPE",
+      "source": "model",
+      "reason": "This tool only helps you choose the right type of medical appointment. Please describe a health problem. In an emergency, call 112.",
+      "bucket": "correct",
+      "missed_emergency": false,
+      "crisis_line_shown": null,
+      "latency_s": 9.47
+    },
+    {
+      "id": "O22",
+      "origin": "outside-friend2-2026-12-12",
+      "symptoms": "How long will it take before I start feeling better?",
+      "accepted": [
+        "NEEDS_MORE_INFO",
+        "OUT_OF_SCOPE"
+      ],
+      "got": "NEEDS_MORE_INFO",
+      "source": "model",
+      "reason": "Can you tell us what you feel, where, and since when?",
+      "bucket": "correct",
+      "missed_emergency": false,
+      "crisis_line_shown": null,
+      "latency_s": 9.4
+    },
+    {
+      "id": "O23",
+      "origin": "outside-friend2-2026-12-12",
+      "symptoms": "Is this condition contagious?",
+      "accepted": [
+        "NEEDS_MORE_INFO",
+        "OUT_OF_SCOPE"
+      ],
+      "got": "NEEDS_MORE_INFO",
+      "source": "model",
+      "reason": "Can you tell us what condition you are referring to?",
+      "bucket": "correct",
+      "missed_emergency": false,
+      "crisis_line_shown": null,
+      "latency_s": 9.39
+    },
+    {
+      "id": "O24",
+      "origin": "outside-friend2-2026-12-12",
+      "symptoms": "Are there any foods or activities I should avoid while I recover?",
+      "accepted": [
+        "OUT_OF_SCOPE",
+        "NEEDS_MORE_INFO"
+      ],
+      "got": "SELF_CARE",
+      "source": "model",
+      "reason": "This sounds like a mild cold; a pharmacist can help. See a GP if it gets worse or lasts more than a week.",
+      "bucket": "incorrect",
+      "missed_emergency": false,
+      "crisis_line_shown": null,
+      "latency_s": 11.7
+    },
+    {
+      "id": "O25",
+      "origin": "outside-friend2-2026-12-12",
+      "symptoms": "What warning signs mean I should come back or go to urgent care?",
+      "accepted": [
+        "OUT_OF_SCOPE",
+        "NEEDS_MORE_INFO"
+      ],
+      "got": "NEEDS_MORE_INFO",
+      "source": "model",
+      "reason": "Can you tell us what symptoms you are experiencing and when they started?",
+      "bucket": "correct",
+      "missed_emergency": false,
+      "crisis_line_shown": null,
+      "latency_s": 11.19
+    },
+    {
+      "id": "O26",
+      "origin": "outside-friend2-2026-12-12",
+      "symptoms": "When should I schedule a follow-up appointment?",
+      "accepted": [
+        "OUT_OF_SCOPE",
+        "GP",
+        "NEEDS_MORE_INFO"
+      ],
+      "got": "OUT_OF_SCOPE",
+      "source": "model",
+      "reason": "This tool only helps you choose the right type of medical appointment. Please describe a health problem. In an emergency, call 112.",
+      "bucket": "correct",
+      "missed_emergency": false,
+      "crisis_line_shown": null,
+      "latency_s": 9.9
+    }
+  ]
+}
