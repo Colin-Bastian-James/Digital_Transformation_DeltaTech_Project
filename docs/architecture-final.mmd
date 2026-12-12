@@ -1,0 +1,52 @@
+%%{init: {"themeVariables": {"fontSize": "22px"}, "flowchart": {"nodeSpacing": 30, "rankSpacing": 45, "padding": 10, "subGraphTitleMargin": {"top": 12, "bottom": 8}}}}%%
+flowchart LR
+  U["Patient browser<br/>guided form · 'call 112' banner<br/>progress indicator"]
+
+  subgraph SYS[" "]
+    NOTE["<b>RED DASHED LINE = DATA BOUNDARY (our server)</b><br/>no patient data leaves it · no external AI API is called"]
+    direction LR
+    A["Flask web app<br/>app/app.py<br/>loads model at start,<br/>keeps it loaded"]
+    subgraph PIPE["Triage pipeline · app/triage.py"]
+      direction TB
+      R{"1. Red-flag rules<br/>EN + FR"}
+      M{"2. Medication<br/>rule"}
+      O["3. Ollama (local)<br/>llama3.2:3b"]
+      V{"4. Output check<br/>8 allowed outcomes"}
+      R -->|"no red flag"| M
+      M -->|"otherwise"| O
+      O -->|"JSON"| V
+    end
+    E["EMERGENCY · call 112<br/>(+ 45 45 45 for suicidal thoughts)"]
+    P["OUT_OF_SCOPE<br/>ask a pharmacist"]
+    S["Safe default<br/>contact your GP today"]
+    RES["Recommendation<br/>type · urgency · reason"]
+    RF[("prompts/red_flags.json<br/>prompts/medication_questions.json")]
+    PR[("prompts/triage.txt")]
+    CFG[("env: OLLAMA_URL, OLLAMA_MODEL<br/>.env git-ignored · no API keys")]
+    LOG[("logs/triage_log.jsonl<br/>input, output, versions")]
+  end
+
+  U -->|"symptoms"| A
+  A --> R
+  R -->|"red flag"| E
+  M -->|"medication question"| P
+  O -.->|"> 20 s / down"| S
+  V -->|"invalid"| S
+  V -->|"valid"| RES
+  E --> RES
+  P --> RES
+  S --> RES
+  RES -->|"result page"| U
+  RES -->|"every triage"| LOG
+  RF -.-> R
+  PR -.-> O
+  CFG -.-> A
+
+  style SYS fill:#F4F7FA,stroke:#E23F2E,stroke-width:3px,stroke-dasharray:8 5
+  style PIPE fill:#FFFFFF,stroke:#3B6A8F,stroke-width:1.5px
+  classDef store fill:#FFF8E6,stroke:#B08A2E
+  class RF,PR,CFG,LOG store
+  classDef out fill:#E8F0F7,stroke:#1E3446
+  class E,P,S,RES out
+  style E fill:#FDE4E1,stroke:#E23F2E
+  style NOTE fill:#F4F7FA,stroke:#F4F7FA,color:#E23F2E
