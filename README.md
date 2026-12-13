@@ -168,7 +168,7 @@ Full version with sources: final report, section 5. Numbers marked (A) are our a
 | Tool | What for |
 |---|---|
 | llama3.2 3B (Ollama) | The product's triage model, not a development tool |
-| Claude (Anthropic) | Evaluation scripts (`evaluate.py`, `m4_report.py`), drafting 24 of the 31 held-out cases (labelled in the file), the guided form and warm-up code, the architecture diagram, drafting the final report |
+| Claude (Anthropic) | Backend, red-flag and medication rules and their tests (Woodey; the false alarms found are now test cases), evaluation scripts (`evaluate.py`, `m4_report.py`), drafting 24 of the 31 held-out cases (labelled in the file), the guided form and warm-up code, the architecture diagram, drafting the final report |
 | ChatGPT (OpenAI) | Help with implementing code and with organising the team's work |
 | Microsoft Copilot | Code suggestions while implementing |
 
