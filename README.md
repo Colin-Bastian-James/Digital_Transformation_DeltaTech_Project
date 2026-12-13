@@ -149,58 +149,30 @@ No real patient records or personal health data were used.
 
 ## 8. Business case
 
-### Customer
+Full version with sources: final report, section 5. Numbers marked (A) are our assumptions.
 
-The primary customers are hospitals and healthcare providers that experience appointment misrouting, unnecessary emergency visits, and administrative overhead caused by patients booking the wrong type of appointment.
-
-### Value
-
-The system helps reduce:
-- Incorrect appointment bookings
-- Avoidable emergency department visits
-- Time spent by staff redirecting patients
-- Patient uncertainty during appointment booking
-
-### Revenue model
-
-DeltaTech could be offered as a subscription service to hospitals and clinics.
-
-Example pricing:
-- Small clinic: €99/month
-- Medium healthcare provider: €299/month
-- Large hospital: custom pricing
-
-### Costs
-
-The MVP runs locally using a llama3.2 model.
-
-Current infrastructure estimate:
-- Hetzner CPX32 server
-- 4 vCPU
-- 8 GB RAM
-- €35.99/month
-
-### Scalability
-
-The current infrastructure estimate is based on a Hetzner CPX32 server (4 vCPU, 8 GB RAM, €35.99/month).
-
-The MVP has been successfully tested with individual users but has not yet been benchmarked under concurrent load. Therefore, the number of simultaneous users that can be supported is currently unknown.
-
-Capacity testing and performance benchmarking are planned as part of future development. These tests will measure response times, concurrent-user limits, and resource utilisation in order to validate whether the selected infrastructure is suitable for production deployment.
-
-The cold-start issue identified during M3 has been mitigated by loading the model before accepting requests. However, scalability under real-world traffic remains untested.
+- **User:** a patient unsure where to go. **Buyer:** a hospital centre with an emergency department; first target the Centre Hospitalier de Luxembourg (CHL, 45,257 adult emergency patients in 2024). **Decider:** hospital management, with the head of the emergency department and the data protection officer.
+- **Market:** Luxembourg's 4 hospital centres with an emergency department (CHL, CHEM, HRS, CHdN), 268,683 emergency visits in 2024. Next: the Greater Region.
+- **Model and price:** licence of **€1,500 per month per hospital centre**, installed on the hospital's server or an EU server we rent; free for patients. Justification: 5 redirected patients a day (A) × 10 min of staff time (A) × €45/h (A) = €1,125 per month saved; at 7 a day the saving equals the price.
+- **Unit economics (per hospital, per month):** server Hetzner CPX32 €35.99 (read 7 Oct 2026), support 4 h × €50 = €200 (A); gross margin €1,264 (84 %). An API model (gpt-6-luna, $0.0000538 per triage) is cheaper below 670,000 triages a month, but patient data would leave the hospital.
+- **Fixed costs and break-even:** half-time developer €3,000 + insurance and legal €500 (A) = €3,500 per month, so **3 hospital centres** (3,500 / 1,264 = 2.8). Medical-device certification not priced.
+- **Competitors:** status quo (phone, online search, emergency department), 112, Ada Health, Infermedica, Doctena (complementary).
+- **Cold start and go-to-market:** free 3-month shadow-mode pilot in one hospital, then direct sales starting from the patient access manager we interviewed; about €2,000 of sales time per customer (A).
+- **Risks:** a missed emergency, EU MDR and AI Act (high-risk), a market of 4 customers, languages.
+- **Next 3 months, €50,000:** clinical review €10k, regulatory advice €10k, shadow pilot €12k, German/Portuguese/Luxembourgish €10k, load test and 200-case outside set €8k.
+- **Scalability:** tested with one user at a time; concurrent load on one CPX32 is unknown.
 
 
 ## 9. AI tools the team used
 
-The team used AI-assisted development tools throughout the project for coding assistance, documentation support, brainstorming, prompt refinement, debugging, and report drafting.
+| Tool | What for |
+|---|---|
+| llama3.2 3B (Ollama) | The product's triage model, not a development tool |
+| Claude (Anthropic) | Evaluation scripts (`evaluate.py`, `m4_report.py`), drafting 24 of the 31 held-out cases (labelled in the file), the guided form and warm-up code, the architecture diagram, drafting the final report |
+| ChatGPT (OpenAI) | Help with implementing code and with organising the team's work |
+| Microsoft Copilot | Code suggestions while implementing |
 
-Tools used include:
-- Microsoft Copilot
-- ChatGPT
-- Claude
-
-All design decisions, implementation choices, testing, and final deliverables were reviewed and validated by the team.
+Every AI output was read, run and corrected by a team member before it was committed. No AI tool was used to invent interview content, results or sources: every number comes from our scripts (`experiment/results/`) or a cited source. The first test cases (M2-M4, including 24 of the 31 held-out cases) were drafted with AI help and checked by the team; they are fictional and labelled as such. The later sets were written by people: the 26 outside messages and the grader's cases.
 
 
 ## 10. Who did what
@@ -212,6 +184,7 @@ All design decisions, implementation choices, testing, and final deliverables we
 - Evaluated the extended test dataset
 - Created architecture documentation
 - Improved README documentation
+- Final package: outside test set, naive baseline, final evaluation, README sections 3-9, project log, final report, tag
 
 ### Woodey Ajavon
 - Conducted Interview 2
@@ -220,10 +193,14 @@ All design decisions, implementation choices, testing, and final deliverables we
 - Implemented timeout handling and safe defaults
 - Added audit logging
 - Created automated tests
+- Final package: overdose and new red-flag rules with tests (4164152)
+- Recorded both demo videos (M3 and final)
 
 ### Bastian‑James Colin
+- Coordinated the team
 - Created and maintained the repository
 - Structured milestone documentation
 - Extended the evaluation dataset from 12 to 20 cases
 - Managed submissions and reports
 - Performed quality assurance and repository coordination
+- Final package: slides, licence, report checklist against the brief
